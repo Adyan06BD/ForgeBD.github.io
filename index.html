@@ -1,134 +1,561 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
-	<meta name="google-site-verification" content="cp3tBoS2meN7xatsS3q-sU27AoO02Q3x7sfqLW6n5SQ" />
-	<meta charset="UTF-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-	<title>ForgeBD | Open-Source Software Lab</title>
-	<meta name="description" content="ForgeBD — Open-source desktop utilities, input engines, and Linux tools built in Bangladesh." />
-	<link rel="icon" type="image/png" href="icon.png" />
-	<script src="https://cdn.tailwindcss.com"></script>
-	<style>
-		body {
-			background-color: #07090e;
-			background-image:
-				radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.14) 0px, transparent 50%),
-				radial-gradient(at 100% 100%, rgba(168, 85, 247, 0.14) 0px, transparent 50%);
-			color: #e2e8f0;
-			font-family: system-ui, -apple-system, sans-serif;
-		}
-		.glass-card {
-			background: rgba(15, 23, 42, 0.65);
-			backdrop-filter: blur(12px);
-			border: 1px solid rgba(255, 255, 255, 0.08);
-			transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-		}
-		.glass-card:hover {
-			transform: translateY(-4px);
-			border-color: rgba(56, 189, 248, 0.45);
-			box-shadow: 0 10px 30px -10px rgba(56, 189, 248, 0.2);
-		}
-	</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ForgeBD | Next-Gen Open-Source Lab</title>
+  <meta name="description" content="ForgeBD — Futuristic open-source desktop tools, phonetic engines, and Linux utilities crafted in Bangladesh." />
+  <link rel="icon" type="image/png" href="icon.png" />
+
+  <!-- Google Fonts: Futuristic Display + Material You Sans + Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Material Symbols Rounded -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Material You (M3) Dynamic Tonal Tokens */
+    :root, [data-theme="cyan"] {
+      --md-bg: #080b12;
+      --md-surface: #0f1420;
+      --md-surface-high: #161d2e;
+      --md-surface-highest: #1e273d;
+      --md-primary: #5ce1e6;
+      --md-on-primary: #003638;
+      --md-primary-container: #004f52;
+      --md-on-primary-container: #97f0f4;
+      --md-secondary: #b4c5ff;
+      --md-secondary-container: #283b66;
+      --md-outline: rgba(148, 163, 184, 0.16);
+      --md-glow-1: rgba(92, 225, 230, 0.16);
+      --md-glow-2: rgba(180, 197, 255, 0.14);
+    }
+
+    [data-theme="bengal"] {
+      --md-bg: #070e0b;
+      --md-surface: #0d1914;
+      --md-surface-high: #13241d;
+      --md-surface-highest: #1a3027;
+      --md-primary: #4ade80;
+      --md-on-primary: #022c16;
+      --md-primary-container: #064e2b;
+      --md-on-primary-container: #bbf7d0;
+      --md-secondary: #fb7185;
+      --md-secondary-container: #4c1120;
+      --md-outline: rgba(74, 222, 128, 0.18);
+      --md-glow-1: rgba(244, 63, 94, 0.16);
+      --md-glow-2: rgba(74, 222, 128, 0.15);
+    }
+
+    [data-theme="amethyst"] {
+      --md-bg: #0b0814;
+      --md-surface: #140f24;
+      --md-surface-high: #1d1633;
+      --md-surface-highest: #271e42;
+      --md-primary: #d0bcff;
+      --md-on-primary: #381e72;
+      --md-primary-container: #4f378b;
+      --md-on-primary-container: #eaddff;
+      --md-secondary: #f2b8b5;
+      --md-secondary-container: #5c2b29;
+      --md-outline: rgba(208, 188, 255, 0.18);
+      --md-glow-1: rgba(208, 188, 255, 0.18);
+      --md-glow-2: rgba(236, 72, 153, 0.14);
+    }
+
+    body {
+      background-color: var(--md-bg);
+      color: #e6e9ef;
+      transition: background-color 0.4s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    /* Futuristic Ambient Mesh + Subtle Grid */
+    .cyber-grid {
+      background-size: 44px 44px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      mask-image: radial-gradient(ellipse at 50% 15%, black 35%, transparent 80%);
+    }
+
+    .ambient-orb-1 {
+      background: radial-gradient(circle, var(--md-glow-1) 0%, transparent 70%);
+      transition: background 0.5s ease;
+    }
+
+    .ambient-orb-2 {
+      background: radial-gradient(circle, var(--md-glow-2) 0%, transparent 70%);
+      transition: background 0.5s ease;
+    }
+
+    /* Material You Surface Containers */
+    .m3-surface {
+      background-color: var(--md-surface);
+      border: 1px solid var(--md-outline);
+      transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .m3-card {
+      background-color: var(--md-surface-high);
+      border: 1px solid var(--md-outline);
+      border-radius: 28px;
+      transition: transform 0.28s cubic-bezier(0.2, 0, 0, 1), background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .m3-card:hover {
+      transform: translateY(-5px);
+      background-color: var(--md-surface-highest);
+      border-color: var(--md-primary);
+      box-shadow: 0 18px 40px -15px var(--md-glow-1);
+    }
+
+    /* Material You Buttons & Pills */
+    .m3-btn-filled {
+      background-color: var(--md-primary);
+      color: var(--md-on-primary);
+      border-radius: 9999px;
+      transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    }
+    .m3-btn-filled:hover {
+      filter: brightness(1.08);
+      transform: scale(1.02);
+      box-shadow: 0 8px 25px -5px var(--md-glow-1);
+    }
+
+    .m3-btn-tonal {
+      background-color: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      border-radius: 9999px;
+      transition: filter 0.2s ease, transform 0.2s ease;
+    }
+    .m3-btn-tonal:hover {
+      filter: brightness(1.15);
+      transform: scale(1.02);
+    }
+
+    .m3-chip {
+      background-color: var(--md-surface-high);
+      border: 1px solid var(--md-outline);
+      color: #cbd5e1;
+      border-radius: 9999px;
+      transition: all 0.2s ease;
+    }
+    .m3-chip.active, .m3-chip:hover {
+      background-color: var(--md-primary-container);
+      color: var(--md-on-primary-container);
+      border-color: var(--md-primary);
+    }
+
+    .material-symbols-rounded {
+      font-size: 20px;
+      vertical-align: middle;
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between antialiased">
+<body class="min-h-screen flex flex-col justify-between relative selection:bg-sky-400/30">
 
-	<!-- Navbar -->
-	<header class="border-b border-white/10 backdrop-blur-md sticky top-0 z-50 bg-[#07090e]/80">
-		<div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
-			<a href="#" class="flex items-center gap-3 text-xl font-bold tracking-wider bg-gradient-to-r from-sky-400 to-purple-400 bg-clip-text text-transparent">
-				<img src="icon.png" alt="ForgeBD Logo" class="w-9 h-9 rounded-lg border border-sky-500/40 shadow-md shadow-sky-500/20" />
-				FORGEBD
-			</a>
-			<nav class="space-x-6 text-sm text-slate-300">
-				<a href="#projects" class="hover:text-sky-400 transition">Projects</a>
-				<a href="https://github.com/Adyan06BD/ForgeBD.github.io.git" target="_blank" class="hover:text-sky-400 transition">GitHub</a>
-			</nav>
-		</div>
-	</header>
+  <!-- Futuristic Background Glows & Grid -->
+  <div class="fixed inset-0 cyber-grid pointer-events-none z-0"></div>
+  <div class="fixed -top-32 -left-32 w-[520px] h-[520px] rounded-full ambient-orb-1 pointer-events-none z-0 blur-2xl"></div>
+  <div class="fixed bottom-0 right-0 w-[480px] h-[480px] rounded-full ambient-orb-2 pointer-events-none z-0 blur-2xl"></div>
 
-	<!-- Hero Section -->
-	<main class="max-w-5xl mx-auto px-6 py-20">
-		<section class="text-center max-w-2xl mx-auto mb-24">
-			<span class="inline-block px-3 py-1 mb-4 text-xs font-medium tracking-widest uppercase rounded-full bg-sky-500/10 text-sky-400 border border-sky-500/20">
-				Forged in Bangladesh • Open Source
-			</span>
-			<h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white mb-6">
-				Next-Gen Open Tools for the Modern Desktop.
-			</h1>
-			<p class="text-slate-400 text-lg mb-8">
-				An independent software lab crafting fast, lightweight open-source applications, input engines, and Linux utilities.
-			</p>
-			<div class="flex justify-center gap-4">
-				<a href="#projects" class="px-6 py-3 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold transition shadow-lg shadow-sky-500/25">
-					Explore Projects
-				</a>
-				<a href="https://github.com/Adyan06BD/ForgeBD.github.io.git" target="_blank" class="px-6 py-3 rounded-lg bg-white/5 hover:bg-white/10 text-white font-semibold border border-white/10 transition">
-					GitHub Profile
-				</a>
-			</div>
-		</section>
+  <!-- Floating Material You Top App Bar -->
+  <header class="sticky top-4 z-40 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto m3-surface backdrop-blur-xl bg-opacity-80 rounded-full px-4 sm:px-6 py-2.5 flex justify-between items-center shadow-xl">
+      <!-- Brand -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="relative">
+          <img src="icon.png" alt="ForgeBD Logo" class="w-9 h-9 rounded-full object-cover ring-2 ring-white/15 group-hover:scale-105 transition" />
+          <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#0f1420]"></span>
+        </div>
+        <span class="font-display font-bold text-lg tracking-wider text-white">
+          FORGE<span style="color: var(--md-primary);">BD</span>
+        </span>
+      </a>
 
-		<!-- Projects Grid -->
-		<section id="projects">
-			<h2 class="text-2xl font-bold text-white mb-8 flex items-center gap-3">
-				<span class="w-2.5 h-2.5 rounded-full bg-sky-400 shadow-sm shadow-sky-400"></span> Active &amp; Upcoming Releases
-			</h2>
+      <!-- Center Nav Links -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="#projects" class="hover:text-white transition">Releases</a>
+        <a href="#roadmap" class="hover:text-white transition">Lab Architecture</a>
+        <a href="https://github.com/Adyan06BD" target="_blank" class="hover:text-white transition">GitHub</a>
+      </nav>
 
-			<div class="grid md:grid-cols-2 gap-6">
+      <!-- Right Controls: Material You Dynamic Color Switcher + Share -->
+      <div class="flex items-center gap-2">
+        <!-- Theme Dots -->
+        <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-black/30 border border-white/10" title="Material You Dynamic Theme">
+          <button onclick="setTheme('cyan')" aria-label="Cyber Cyan Theme" class="w-4 h-4 rounded-full bg-[#5ce1e6] hover:scale-125 transition ring-offset-1 ring-offset-black focus:ring-2 ring-white"></button>
+          <button onclick="setTheme('bengal')" aria-label="Bengal Emerald & Crimson Theme" class="w-4 h-4 rounded-full bg-gradient-to-tr from-[#22c55e] to-[#f43f5e] hover:scale-125 transition ring-offset-1 ring-offset-black focus:ring-2 ring-white"></button>
+          <button onclick="setTheme('amethyst')" aria-label="Neon Amethyst Theme" class="w-4 h-4 rounded-full bg-[#d0bcff] hover:scale-125 transition ring-offset-1 ring-offset-black focus:ring-2 ring-white"></button>
+        </div>
 
-				<!-- PROJECT CARD 1: LIPIX -->
-				<div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
-					<div>
-						<div class="flex justify-between items-start mb-4">
-							<h3 class="text-xl font-bold text-white">Lipix Input Engine</h3>
-							<span class="px-2.5 py-0.5 text-xs rounded-md bg-amber-500/10 text-amber-400 border border-amber-500/20">
-								In Development
-							</span>
-						</div>
-						<p class="text-slate-400 text-sm leading-relaxed mb-6">
-							A zero-bloat, cross-platform phonetic Bengali input method built in Rust for Linux and Windows. Engineered for speed, Wayland/X11 compatibility, and clean UI.
-						</p>
-					</div>
-					<div>
-						<div class="flex flex-wrap gap-2 mb-6 text-xs text-slate-300">
-							<span class="px-2 py-1 rounded bg-white/5">Rust</span>
-							<span class="px-2 py-1 rounded bg-white/5">Linux / Windows</span>
-							<span class="px-2 py-1 rounded bg-white/5">Open Source</span>
-						</div>
-						<div class="flex gap-4 text-sm font-medium">
-							<a href="https://github.com/Adyan06BD/Lipix/tree/main" target="_blank" class="text-sky-400 hover:text-sky-300">
-								Source Code →
-							</a>
-						</div>
-					</div>
-				</div>
+        <button onclick="shareSite()" class="m3-btn-tonal px-3.5 py-1.5 text-xs font-semibold flex items-center gap-1.5">
+          <span class="material-symbols-rounded text-[16px]">share</span>
+          <span class="hidden sm:inline">Share</span>
+        </button>
+      </div>
+    </div>
+  </header>
 
-				<!-- TEMPLATE CARD FOR FUTURE APPS -->
-				<div class="glass-card rounded-2xl p-6 flex flex-col justify-between border-dashed border-white/15">
-					<div>
-						<div class="flex justify-between items-start mb-4">
-							<h3 class="text-xl font-bold text-slate-300">Future ForgeBD Release</h3>
-							<span class="px-2.5 py-0.5 text-xs rounded-md bg-purple-500/10 text-purple-400 border border-purple-500/20">
-								Coming Soon
-							</span>
-						</div>
-						<p class="text-slate-500 text-sm leading-relaxed mb-6">
-							Reserved slot for the next open-source utility. Ready to deploy with release binaries, documentation, and live previews.
-						</p>
-					</div>
-					<div class="text-xs text-slate-500">
-						Status: Blueprinting
-					</div>
-				</div>
+  <!-- Main Content -->
+  <main class="relative z-10 max-w-5xl mx-auto px-5 sm:px-6 pt-14 pb-24 w-full">
 
-			</div>
-		</section>
-	</main>
+    <!-- Hero Section -->
+    <section class="text-center max-w-3xl mx-auto mb-20">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full m3-surface text-xs font-mono tracking-wide text-slate-300">
+        <span class="w-2 h-2 rounded-full animate-pulse" style="background-color: var(--md-primary);"></span>
+        FORGED IN DHAKA, BANGLADESH 🇧🇩 • OPEN SOURCE
+      </div>
 
-	<!-- Footer -->
-	<footer class="border-t border-white/10 py-8 text-center text-sm text-slate-500">
-		<p>© 2026 ForgeBD • Open-Source Software from Bangladesh</p>
-	</footer>
+      <h1 class="font-display text-4xl sm:text-6xl font-bold tracking-tight text-white leading-[1.12] mb-6">
+        Next-Gen Open Tools for the <span style="color: var(--md-primary);">Modern Desktop.</span>
+      </h1>
 
+      <p class="text-slate-300/90 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto mb-9">
+        An independent software engineering lab crafting zero-bloat desktop utilities, phonetic input engines, and Linux tools built for speed and privacy.
+      </p>
+
+      <!-- Material You Pill CTAs -->
+      <div class="flex flex-wrap justify-center gap-3.5">
+        <a href="#projects" class="m3-btn-filled px-7 py-3.5 text-sm font-bold inline-flex items-center gap-2">
+          <span class="material-symbols-rounded">rocket_launch</span>
+          Explore Projects
+        </a>
+        <a href="https://github.com/Adyan06BD" target="_blank" class="m3-btn-tonal px-7 py-3.5 text-sm font-semibold inline-flex items-center gap-2">
+          <span class="material-symbols-rounded">terminal</span>
+          GitHub (@Adyan06BD)
+        </a>
+      </div>
+
+      <!-- Quick Telemetry / Lab Stats Strip -->
+      <div class="grid grid-cols-3 gap-3 sm:gap-5 max-w-xl mx-auto mt-12">
+        <div class="m3-surface rounded-3xl p-4 text-center">
+          <div class="font-display text-xl sm:text-2xl font-bold text-white">100%</div>
+          <div class="text-xs text-slate-400 mt-0.5">Free & Open Source</div>
+        </div>
+        <div class="m3-surface rounded-3xl p-4 text-center">
+          <div class="font-display text-xl sm:text-2xl font-bold" style="color: var(--md-primary);">Rust / C++</div>
+          <div class="text-xs text-slate-400 mt-0.5">Native Performance</div>
+        </div>
+        <div class="m3-surface rounded-3xl p-4 text-center">
+          <div class="font-display text-xl sm:text-2xl font-bold text-white">Linux + Win</div>
+          <div class="text-xs text-slate-400 mt-0.5">Cross-Platform</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section with Search & Material You Filter Chips -->
+    <section id="projects" class="mb-20">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white flex items-center gap-2.5">
+            <span class="material-symbols-rounded" style="color: var(--md-primary); font-size: 28px;">apps</span>
+            Software Releases
+          </h2>
+          <p class="text-sm text-slate-400 mt-1">Filter active builds, engines, and upcoming open-source utilities.</p>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative w-full md:w-64">
+          <span class="material-symbols-rounded absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">search</span>
+          <input
+            type="text"
+            id="projectSearch"
+            oninput="filterProjects()"
+            placeholder="Search projects..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-full m3-surface text-sm text-white placeholder-slate-400 focus:outline-none focus:border-sky-400"
+          />
+        </div>
+      </div>
+
+      <!-- Filter Chips -->
+      <div class="flex flex-wrap gap-2 mb-7">
+        <button onclick="setFilter('all', this)" class="m3-chip active px-4 py-1.5 text-xs font-semibold">All Releases</button>
+        <button onclick="setFilter('dev', this)" class="m3-chip px-4 py-1.5 text-xs font-semibold">In Development</button>
+        <button onclick="setFilter('rust', this)" class="m3-chip px-4 py-1.5 text-xs font-semibold">Rust & Systems</button>
+        <button onclick="setFilter('upcoming', this)" class="m3-chip px-4 py-1.5 text-xs font-semibold">Upcoming</button>
+      </div>
+
+      <!-- Cards Grid -->
+      <div id="projectsGrid" class="grid md:grid-cols-2 gap-6">
+
+        <!-- PROJECT CARD 1: LIPIX -->
+        <article class="m3-card p-7 flex flex-col justify-between project-item" data-tags="dev rust linux windows" data-title="lipix input engine bengali">
+          <div>
+            <div class="flex justify-between items-start gap-4 mb-5">
+              <div class="w-12 h-12 rounded-2xl flex items-center justify-center font-display font-bold text-xl" style="background-color: var(--md-primary-container); color: var(--md-on-primary-container);">
+                ল
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/25">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                In Development
+              </span>
+            </div>
+
+            <h3 class="font-display text-2xl font-bold text-white mb-2">Lipix Input Engine</h3>
+            <p class="text-slate-300/85 text-sm leading-relaxed mb-6">
+              A zero-bloat, cross-platform phonetic Bengali input method built in Rust for Linux and Windows. Engineered for instant candidate lookup, Wayland/X11 compatibility, and a clean Material UI.
+            </p>
+          </div>
+
+          <div>
+            <!-- Tech Chips -->
+            <div class="flex flex-wrap gap-2 mb-6 font-mono text-xs">
+              <span class="px-3 py-1 rounded-full bg-white/5 text-slate-300 border border-white/10">Rust</span>
+              <span class="px-3 py-1 rounded-full bg-white/5 text-slate-300 border border-white/10">Linux / Windows</span>
+              <span class="px-3 py-1 rounded-full bg-white/5 text-slate-300 border border-white/10">GPL-3.0</span>
+            </div>
+
+            <!-- Card Actions -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/10">
+              <a href="https://github.com/Adyan06BD/Lipix" target="_blank" class="m3-btn-filled px-5 py-2.5 text-xs font-bold inline-flex items-center gap-1.5">
+                Source Code
+                <span class="material-symbols-rounded text-[16px]">arrow_outward</span>
+              </a>
+              <button onclick="openProjectModal('lipix')" class="m3-btn-tonal px-4 py-2.5 text-xs font-semibold inline-flex items-center gap-1.5">
+                <span class="material-symbols-rounded text-[16px]">tune</span>
+                Inspect Specs
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT CARD 2: UPCOMING SLOT -->
+        <article class="m3-card p-7 flex flex-col justify-between border-dashed project-item" data-tags="upcoming" data-title="future forgebd release utility">
+          <div>
+            <div class="flex justify-between items-start gap-4 mb-5">
+              <div class="w-12 h-12 rounded-2xl flex items-center justify-center bg-white/5 text-slate-300 border border-white/10">
+                <span class="material-symbols-rounded">add_circle</span>
+              </div>
+              <span class="px-3 py-1 text-xs font-semibold rounded-full bg-purple-500/15 text-purple-300 border border-purple-400/25">
+                Coming Soon
+              </span>
+            </div>
+
+            <h3 class="font-display text-2xl font-bold text-slate-200 mb-2">Next ForgeBD Release</h3>
+            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+              Reserved slot for the next open-source desktop utility or Linux workflow tool. Ready to ship with prebuilt binaries, documentation, and live release notes.
+            </p>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap gap-2 mb-6 font-mono text-xs">
+              <span class="px-3 py-1 rounded-full bg-white/5 text-slate-400">Open Source</span>
+              <span class="px-3 py-1 rounded-full bg-white/5 text-slate-400">Cross-Platform</span>
+            </div>
+
+            <div class="flex items-center justify-between pt-4 border-t border-white/10">
+              <span class="text-xs font-mono text-slate-400">Status: Blueprinting</span>
+              <button onclick="openProjectModal('upcoming')" class="m3-btn-tonal px-4 py-2 text-xs font-semibold">
+                View Pipeline
+              </button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Lab Principles / Bento Feature Strip -->
+    <section id="roadmap" class="m3-surface rounded-[32px] p-7 sm:p-9">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-7">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider" style="color: var(--md-primary);">Engineering Philosophy</span>
+          <h2 class="font-display text-2xl font-bold text-white mt-1">Built for Speed, Privacy & Control</h2>
+        </div>
+        <a href="https://github.com/Adyan06BD" target="_blank" class="text-xs font-semibold inline-flex items-center gap-1 hover:underline" style="color: var(--md-primary);">
+          Follow Development on GitHub <span class="material-symbols-rounded text-[16px]">north_east</span>
+        </a>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-4">
+        <div class="p-5 rounded-3xl bg-white/[0.03] border border-white/5">
+          <span class="material-symbols-rounded mb-3" style="color: var(--md-primary); font-size: 26px;">bolt</span>
+          <h3 class="font-display font-bold text-white text-base mb-1">Zero Bloat</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Compiled native code with minimal RAM usage—no heavy background telemetry or sluggish web wrappers.</p>
+        </div>
+        <div class="p-5 rounded-3xl bg-white/[0.03] border border-white/5">
+          <span class="material-symbols-rounded mb-3" style="color: var(--md-primary); font-size: 26px;">shield_lock</span>
+          <h3 class="font-display font-bold text-white text-base mb-1">Offline-First Privacy</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Your keystrokes, dictionaries, and local workflows stay strictly on your machine.</p>
+        </div>
+        <div class="p-5 rounded-3xl bg-white/[0.03] border border-white/5">
+          <span class="material-symbols-rounded mb-3" style="color: var(--md-primary); font-size: 26px;">palette</span>
+          <h3 class="font-display font-bold text-white text-base mb-1">Expressive UI</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Modern Material You interfaces designed to blend seamlessly into Linux GNOME and Windows desktops.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-white/10 py-8 px-6 text-center text-xs text-slate-400">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p>© 2026 <strong class="text-white">ForgeBD</strong> • Open-Source Software from Dhaka, Bangladesh 🇧🇩</p>
+      <div class="flex items-center gap-4">
+        <a href="https://github.com/Adyan06BD" target="_blank" class="hover:text-white transition">GitHub</a>
+        <a href="https://github.com/Adyan06BD/Lipix" target="_blank" class="hover:text-white transition">Lipix Repo</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Material You Interactive Project Specs Modal -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div class="m3-surface rounded-[32px] max-w-lg w-full p-7 shadow-2xl relative animate-[fadeIn_0.2s_ease-out]">
+      <div class="flex justify-between items-start mb-4">
+        <div>
+          <span id="modalBadge" class="text-xs font-mono uppercase tracking-wider" style="color: var(--md-primary);">Project Specs</span>
+          <h3 id="modalTitle" class="font-display text-2xl font-bold text-white mt-1">Project Title</h3>
+        </div>
+        <button onclick="closeProjectModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
+          <span class="material-symbols-rounded">close</span>
+        </button>
+      </div>
+
+      <p id="modalDesc" class="text-sm text-slate-300 leading-relaxed mb-5"></p>
+
+      <!-- Progress Bar -->
+      <div class="mb-5">
+        <div class="flex justify-between text-xs mb-1.5">
+          <span class="text-slate-400">Development Milestone</span>
+          <span id="modalProgressText" class="font-mono font-semibold text-white">45%</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden">
+          <div id="modalProgressBar" class="h-full rounded-full transition-all duration-500" style="width: 45%; background-color: var(--md-primary);"></div>
+        </div>
+      </div>
+
+      <ul id="modalFeatures" class="space-y-2 text-xs text-slate-300 mb-6"></ul>
+
+      <div class="flex justify-end gap-3">
+        <button onclick="closeProjectModal()" class="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/15 text-xs font-semibold text-white">Close</button>
+        <a id="modalLink" href="https://github.com/Adyan06BD" target="_blank" class="m3-btn-filled px-5 py-2.5 text-xs font-bold inline-flex items-center gap-1.5">
+          Open on GitHub <span class="material-symbols-rounded text-[16px]">open_in_new</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Material You Snackbar Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full m3-surface shadow-2xl text-xs font-medium text-white flex items-center gap-2 opacity-0 pointer-events-none transition-opacity duration-300">
+    <span class="material-symbols-rounded text-emerald-400 text-[18px]">check_circle</span>
+    <span id="toastMsg">Link copied to clipboard!</span>
+  </div>
+
+  <script>
+    // 1. Material You Dynamic Theme Switcher
+    function setTheme(themeName) {
+      document.documentElement.setAttribute('data-theme', themeName);
+      localStorage.setItem('forgebd-theme', themeName);
+    }
+    const savedTheme = localStorage.getItem('forgebd-theme');
+    if (savedTheme) setTheme(savedTheme);
+
+    // 2. Category Filter & Live Search
+    let activeTag = 'all';
+    function setFilter(tag, btn) {
+      activeTag = tag;
+      document.querySelectorAll('.m3-chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      filterProjects();
+    }
+
+    function filterProjects() {
+      const query = document.getElementById('projectSearch').value.toLowerCase();
+      document.querySelectorAll('.project-item').forEach(card => {
+        const tags = card.getAttribute('data-tags') || '';
+        const title = card.getAttribute('data-title') || '';
+        const text = card.innerText.toLowerCase();
+        const matchesTag = activeTag === 'all' || tags.includes(activeTag);
+        const matchesSearch = title.includes(query) || text.includes(query);
+        card.style.display = (matchesTag && matchesSearch) ? 'flex' : 'none';
+      });
+    }
+
+    // 3. Interactive Project Modal Data
+    const projectDetails = {
+      lipix: {
+        badge: 'RUST • LINUX & WINDOWS',
+        title: 'Lipix Phonetic Input Engine',
+        desc: 'Built to deliver fast, low-memory Bengali phonetic typing across modern Wayland/X11 Linux desktops and Windows without bloated background services.',
+        progress: '40% — Core Engine & Dictionary',
+        percent: '40%',
+        link: 'https://github.com/Adyan06BD/Lipix',
+        features: [
+          '✓ Rust workspace with modular core, dictionary & platform IME crates',
+          '✓ Avro-style phonetic transliteration engine',
+          '✓ Native system tray switching & keyboard shortcut support',
+          '✓ Licensed under GNU GPLv3 (Free & Open Source)'
+        ]
+      },
+      upcoming: {
+        badge: 'FORGEBD PIPELINE',
+        title: 'Upcoming Open-Source Release',
+        desc: 'Next utility currently in the architecture and prototyping phase at ForgeBD. Stay tuned on GitHub for initial commits and alpha builds.',
+        progress: '15% — Architecture & Design',
+        percent: '15%',
+        link: 'https://github.com/Adyan06BD',
+        features: [
+          '• Lightweight native desktop footprint',
+          '• Material You expressive dark interface',
+          '• Zero tracking or cloud lock-in'
+        ]
+      }
+    };
+
+    function openProjectModal(id) {
+      const data = projectDetails[id];
+      if (!data) return;
+      document.getElementById('modalBadge').innerText = data.badge;
+      document.getElementById('modalTitle').innerText = data.title;
+      document.getElementById('modalDesc').innerText = data.desc;
+      document.getElementById('modalProgressText').innerText = data.progress;
+      document.getElementById('modalProgressBar').style.width = data.percent;
+      document.getElementById('modalLink').href = data.link;
+      document.getElementById('modalFeatures').innerHTML = data.features.map(f => `<li class="flex items-center gap-2">${f}</li>`).join('');
+      const modal = document.getElementById('projectModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('projectModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Close modal on backdrop click
+    document.getElementById('projectModal').addEventListener('click', (e) => {
+      if (e.target.id === 'projectModal') closeProjectModal();
+    });
+
+    // 4. Share / Copy Link Snackbar
+    function shareSite() {
+      navigator.clipboard.writeText(window.location.href);
+      const toast = document.getElementById('toast');
+      toast.classList.remove('opacity-0');
+      setTimeout(() => toast.classList.add('opacity-0'), 2600);
+    }
+  </script>
 </body>
 </html>
