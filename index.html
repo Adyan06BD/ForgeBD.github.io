@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ForgeBD | Next-Gen Open-Source Lab</title>
-  <meta name="description" content="ForgeBD — Futuristic open-source desktop tools, phonetic engines, and Linux utilities crafted in Bangladesh." />
+  <meta name="description" content="ForgeBD — Futuristic open-source desktop tools, phonetic engines, and privacy-first browsers crafted in Bangladesh." />
   <link rel="icon" type="image/png" href="icon.png" />
 
   <!-- Google Fonts: Futuristic Display + Material You Sans + Mono -->
@@ -32,10 +32,25 @@
   </script>
 
   <style>
-    /* Material You (M3) Dynamic Tonal Tokens */
-    :root, [data-theme="cyan"] {
+    /* Material You (M3) + Zen UI Dynamic Tonal Tokens */
+    :root, [data-theme="zen"] {
+      --md-bg: #07090f;
+      --md-surface: rgba(15, 20, 32, 0.78);
+      --md-surface-high: #131927;
+      --md-surface-highest: #1b2336;
+      --md-primary: #38bdf8;
+      --md-on-primary: #042f49;
+      --md-primary-container: #0c3b5e;
+      --md-on-primary-container: #bae6fd;
+      --md-secondary: #fb923c;
+      --md-outline: rgba(148, 163, 184, 0.14);
+      --md-glow-1: rgba(56, 189, 248, 0.18);
+      --md-glow-2: rgba(251, 146, 60, 0.14);
+    }
+
+    [data-theme="cyan"] {
       --md-bg: #080b12;
-      --md-surface: #0f1420;
+      --md-surface: rgba(15, 20, 32, 0.8);
       --md-surface-high: #161d2e;
       --md-surface-highest: #1e273d;
       --md-primary: #5ce1e6;
@@ -43,7 +58,6 @@
       --md-primary-container: #004f52;
       --md-on-primary-container: #97f0f4;
       --md-secondary: #b4c5ff;
-      --md-secondary-container: #283b66;
       --md-outline: rgba(148, 163, 184, 0.16);
       --md-glow-1: rgba(92, 225, 230, 0.16);
       --md-glow-2: rgba(180, 197, 255, 0.14);
@@ -51,7 +65,7 @@
 
     [data-theme="bengal"] {
       --md-bg: #070e0b;
-      --md-surface: #0d1914;
+      --md-surface: rgba(13, 25, 20, 0.8);
       --md-surface-high: #13241d;
       --md-surface-highest: #1a3027;
       --md-primary: #4ade80;
@@ -59,7 +73,6 @@
       --md-primary-container: #064e2b;
       --md-on-primary-container: #bbf7d0;
       --md-secondary: #fb7185;
-      --md-secondary-container: #4c1120;
       --md-outline: rgba(74, 222, 128, 0.18);
       --md-glow-1: rgba(244, 63, 94, 0.16);
       --md-glow-2: rgba(74, 222, 128, 0.15);
@@ -67,7 +80,7 @@
 
     [data-theme="amethyst"] {
       --md-bg: #0b0814;
-      --md-surface: #140f24;
+      --md-surface: rgba(20, 15, 36, 0.8);
       --md-surface-high: #1d1633;
       --md-surface-highest: #271e42;
       --md-primary: #d0bcff;
@@ -75,7 +88,6 @@
       --md-primary-container: #4f378b;
       --md-on-primary-container: #eaddff;
       --md-secondary: #f2b8b5;
-      --md-secondary-container: #5c2b29;
       --md-outline: rgba(208, 188, 255, 0.18);
       --md-glow-1: rgba(208, 188, 255, 0.18);
       --md-glow-2: rgba(236, 72, 153, 0.14);
@@ -92,8 +104,8 @@
     .cyber-grid {
       background-size: 44px 44px;
       background-image: 
-        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+        linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
       mask-image: radial-gradient(ellipse at 50% 15%, black 35%, transparent 80%);
     }
 
@@ -107,9 +119,18 @@
       transition: background 0.5s ease;
     }
 
-    /* Material You Surface Containers */
+    /* Zen Glass & Material You Surfaces */
+    .zen-pill-bar {
+      background: var(--md-surface);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid var(--md-outline);
+      box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.65), inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+    }
+
     .m3-surface {
       background-color: var(--md-surface);
+      backdrop-filter: blur(16px);
       border: 1px solid var(--md-outline);
       transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
     }
@@ -118,14 +139,30 @@
       background-color: var(--md-surface-high);
       border: 1px solid var(--md-outline);
       border-radius: 28px;
+      position: relative;
+      overflow: hidden;
       transition: transform 0.28s cubic-bezier(0.2, 0, 0, 1), background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .m3-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 0%), rgba(255,255,255,0.05), transparent 40%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .m3-card:hover::before {
+      opacity: 1;
     }
 
     .m3-card:hover {
       transform: translateY(-5px);
       background-color: var(--md-surface-highest);
       border-color: var(--md-primary);
-      box-shadow: 0 18px 40px -15px var(--md-glow-1);
+      box-shadow: 0 20px 45px -15px var(--md-glow-1);
     }
 
     /* Material You Buttons & Pills */
@@ -178,34 +215,45 @@
   <div class="fixed -top-32 -left-32 w-[520px] h-[520px] rounded-full ambient-orb-1 pointer-events-none z-0 blur-2xl"></div>
   <div class="fixed bottom-0 right-0 w-[480px] h-[480px] rounded-full ambient-orb-2 pointer-events-none z-0 blur-2xl"></div>
 
-  <!-- Floating Material You Top App Bar -->
+  <!-- Zen Browser-Inspired Floating Pill Bar -->
   <header class="sticky top-4 z-40 px-4 sm:px-6">
-    <div class="max-w-5xl mx-auto m3-surface backdrop-blur-xl bg-opacity-80 rounded-full px-4 sm:px-6 py-2.5 flex justify-between items-center shadow-xl">
+    <div class="max-w-5xl mx-auto zen-pill-bar rounded-full px-3.5 sm:px-5 py-2 flex justify-between items-center">
       <!-- Brand -->
-      <a href="#" class="flex items-center gap-3 group">
+      <a href="#" class="flex items-center gap-2.5 group pl-1">
         <div class="relative">
-          <img src="icon.png" alt="ForgeBD Logo" class="w-9 h-9 rounded-full object-cover ring-2 ring-white/15 group-hover:scale-105 transition" />
+          <img src="icon.png" alt="ForgeBD Logo" class="w-8 h-8 rounded-full object-cover ring-2 ring-white/15 group-hover:scale-105 transition" />
           <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#0f1420]"></span>
         </div>
-        <span class="font-display font-bold text-lg tracking-wider text-white">
+        <span class="font-display font-bold text-base sm:text-lg tracking-wider text-white">
           FORGE<span style="color: var(--md-primary);">BD</span>
         </span>
       </a>
 
-      <!-- Center Nav Links -->
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
-        <a href="#projects" class="hover:text-white transition">Releases</a>
-        <a href="#roadmap" class="hover:text-white transition">Lab Architecture</a>
-        <a href="https://github.com/Adyan06BD" target="_blank" class="hover:text-white transition">GitHub</a>
-      </nav>
+      <!-- Zen Pill Address / Quick App Switcher -->
+      <div class="hidden md:flex items-center gap-1.5 bg-black/35 border border-white/10 rounded-full px-2 py-1">
+        <a href="#aetherfox-card" class="flex items-center gap-2 px-3 py-1 rounded-full hover:bg-white/10 transition text-xs font-medium text-slate-200">
+          <img src="aetherfox-icon.png" onerror="this.style.display='none'" alt="Aetherfox" class="w-4 h-4 rounded-full object-cover" />
+          <span>Aetherfox</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+        </a>
+        <span class="text-white/15">|</span>
+        <a href="#lipix-card" class="flex items-center gap-2 px-3 py-1 rounded-full hover:bg-white/10 transition text-xs font-medium text-slate-200">
+          <img src="lipix-icon.png" onerror="this.style.display='none'" alt="Lipix" class="w-4 h-4 rounded-full object-cover" />
+          <span>Lipix</span>
+        </a>
+        <span class="text-white/15">|</span>
+        <a href="#roadmap" class="px-3 py-1 rounded-full hover:bg-white/10 transition text-xs font-medium text-slate-300">
+          Architecture
+        </a>
+      </div>
 
-      <!-- Right Controls: Material You Dynamic Color Switcher + Share -->
+      <!-- Right Controls: Zen/M3 Dynamic Color Switcher + Share -->
       <div class="flex items-center gap-2">
-        <!-- Theme Dots -->
-        <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-black/30 border border-white/10" title="Material You Dynamic Theme">
-          <button onclick="setTheme('cyan')" aria-label="Cyber Cyan Theme" class="w-4 h-4 rounded-full bg-[#5ce1e6] hover:scale-125 transition ring-offset-1 ring-offset-black focus:ring-2 ring-white"></button>
-          <button onclick="setTheme('bengal')" aria-label="Bengal Emerald & Crimson Theme" class="w-4 h-4 rounded-full bg-gradient-to-tr from-[#22c55e] to-[#f43f5e] hover:scale-125 transition ring-offset-1 ring-offset-black focus:ring-2 ring-white"></button>
-          <button onclick="setTheme('amethyst')" aria-label="Neon Amethyst Theme" class="w-4 h-4 rounded-full bg-[#d0bcff] hover:scale-125 transition ring-offset-1 ring-offset-black focus:ring-2 ring-white"></button>
+        <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-black/35 border border-white/10" title="Zen / Material You Palette">
+          <button onclick="setTheme('zen')" aria-label="Zen Aether Theme" class="w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-[#38bdf8] to-[#fb923c] hover:scale-125 transition ring-offset-1 ring-offset-black focus:ring-2 ring-white"></button>
+          <button onclick="setTheme('cyan')" aria-label="Cyber Cyan Theme" class="w-3.5 h-3.5 rounded-full bg-[#5ce1e6] hover:scale-125 transition ring-offset-1 ring-offset-black focus:ring-2 ring-white"></button>
+          <button onclick="setTheme('bengal')" aria-label="Bengal Emerald & Crimson Theme" class="w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-[#22c55e] to-[#f43f5e] hover:scale-125 transition ring-offset-1 ring-offset-black focus:ring-2 ring-white"></button>
+          <button onclick="setTheme('amethyst')" aria-label="Neon Amethyst Theme" class="w-3.5 h-3.5 rounded-full bg-[#d0bcff] hover:scale-125 transition ring-offset-1 ring-offset-black focus:ring-2 ring-white"></button>
         </div>
 
         <button onclick="shareSite()" class="m3-btn-tonal px-3.5 py-1.5 text-xs font-semibold flex items-center gap-1.5">
@@ -221,24 +269,42 @@
 
     <!-- Hero Section -->
     <section class="text-center max-w-3xl mx-auto mb-20">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full m3-surface text-xs font-mono tracking-wide text-slate-300">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full zen-pill-bar text-xs font-mono tracking-wide text-slate-300">
         <span class="w-2 h-2 rounded-full animate-pulse" style="background-color: var(--md-primary);"></span>
-        FORGED IN DHAKA, BANGLADESH 🇧🇩 • OPEN SOURCE
+        FORGED IN DHAKA, BANGLADESH 🇧🇩 • OPEN SOURCE LAB
       </div>
 
       <h1 class="font-display text-4xl sm:text-6xl font-bold tracking-tight text-white leading-[1.12] mb-6">
         Next-Gen Open Software for <span style="color: var(--md-primary);">Every Device.</span>
       </h1>
 
-      <p class="text-slate-300/90 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto mb-9">
-        An independent software engineering lab crafting zero-bloat apps, phonetic input engines, and cross-platform utilities for Windows, Linux, and Android.
+      <p class="text-slate-300/90 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto mb-8">
+        An independent software engineering lab crafting zero-bloat apps, phonetic input engines, and privacy-first browsers for Windows, Linux, and Android.
       </p>
+
+      <!-- Zen Floating App Dock (Showcases your app icons right in the Hero) -->
+      <div class="inline-flex items-center gap-3 p-2 rounded-full zen-pill-bar mb-9">
+        <a href="#aetherfox-card" class="flex items-center gap-2.5 pl-2 pr-4 py-1.5 rounded-full bg-white/5 hover:bg-white/10 transition group">
+          <img src="aetherfox-icon.png" onerror="this.src='icon.png'" alt="Aetherfox Browser" class="w-8 h-8 rounded-xl object-cover group-hover:scale-105 transition" />
+          <div class="text-left">
+            <div class="text-xs font-bold text-white leading-none">Aetherfox</div>
+            <div class="text-[10px] font-mono text-emerald-400 mt-0.5">v1.0.0 Android</div>
+          </div>
+        </a>
+        <a href="#lipix-card" class="flex items-center gap-2.5 pl-2 pr-4 py-1.5 rounded-full bg-white/5 hover:bg-white/10 transition group">
+          <img src="lipix-icon.png" onerror="this.src='icon.png'" alt="Lipix Engine" class="w-8 h-8 rounded-xl object-cover group-hover:scale-105 transition" />
+          <div class="text-left">
+            <div class="text-xs font-bold text-white leading-none">Lipix IME</div>
+            <div class="text-[10px] font-mono text-amber-300 mt-0.5">Rust Engine</div>
+          </div>
+        </a>
+      </div>
 
       <!-- Material You Pill CTAs -->
       <div class="flex flex-wrap justify-center gap-3.5">
         <a href="#projects" class="m3-btn-filled px-7 py-3.5 text-sm font-bold inline-flex items-center gap-2">
           <span class="material-symbols-rounded">rocket_launch</span>
-          Explore Projects
+          Explore Releases
         </a>
         <a href="https://github.com/Adyan06BD" target="_blank" class="m3-btn-tonal px-7 py-3.5 text-sm font-semibold inline-flex items-center gap-2">
           <span class="material-symbols-rounded">terminal</span>
@@ -253,7 +319,7 @@
           <div class="text-xs text-slate-400 mt-0.5">Free & Open Source</div>
         </div>
         <div class="m3-surface rounded-3xl p-4 text-center">
-          <div class="font-display text-xl sm:text-2xl font-bold" style="color: var(--md-primary);">Rust / C++</div>
+          <div class="font-display text-xl sm:text-2xl font-bold" style="color: var(--md-primary);">Rust / Gecko</div>
           <div class="text-xs text-slate-400 mt-0.5">Native Performance</div>
         </div>
         <div class="m3-surface rounded-3xl p-4 text-center">
@@ -271,7 +337,7 @@
             <span class="material-symbols-rounded" style="color: var(--md-primary); font-size: 28px;">apps</span>
             Software Releases
           </h2>
-          <p class="text-sm text-slate-400 mt-1">Filter active builds, engines, and upcoming open-source utilities.</p>
+          <p class="text-sm text-slate-400 mt-1">Filter active builds, browsers, engines, and upcoming open-source utilities.</p>
         </div>
 
         <!-- Search Input -->
@@ -290,19 +356,84 @@
       <!-- Filter Chips -->
       <div class="flex flex-wrap gap-2 mb-7">
         <button onclick="setFilter('all', this)" class="m3-chip active px-4 py-1.5 text-xs font-semibold">All Releases</button>
-        <button onclick="setFilter('dev', this)" class="m3-chip px-4 py-1.5 text-xs font-semibold">In Development</button>
+        <button onclick="setFilter('available', this)" class="m3-chip px-4 py-1.5 text-xs font-semibold">Available Now</button>
+        <button onclick="setFilter('android', this)" class="m3-chip px-4 py-1.5 text-xs font-semibold">Android</button>
         <button onclick="setFilter('rust', this)" class="m3-chip px-4 py-1.5 text-xs font-semibold">Rust & Systems</button>
-        <button onclick="setFilter('upcoming', this)" class="m3-chip px-4 py-1.5 text-xs font-semibold">Upcoming</button>
+        <button onclick="setFilter('dev', this)" class="m3-chip px-4 py-1.5 text-xs font-semibold">In Development</button>
       </div>
 
       <!-- Cards Grid -->
       <div id="projectsGrid" class="grid md:grid-cols-2 gap-6">
 
-        <!-- PROJECT CARD 1: LIPIX -->
-        <article class="m3-card p-7 flex flex-col justify-between project-item" data-tags="dev rust linux windows" data-title="lipix input engine bengali">
+        <!-- PROJECT CARD 1: AETHERFOX BROWSER -->
+        <article id="aetherfox-card" class="m3-card p-7 flex flex-col justify-between project-item" data-tags="available android rust linux windows browser" data-title="aetherfox browser geckoview zen rust privacy">
           <div>
             <div class="flex justify-between items-start gap-4 mb-5">
-              <img src="lipix-icon.png" alt="Lipix Icon" class="w-12 h-12 rounded-2xl object-contain" /> 
+              <!-- Aetherfox Browser Icon -->
+              <div class="relative">
+                <img
+                  src="aetherfox-icon.png"
+                  onerror="this.style.display='none'; document.getElementById('af-fallback-icon').style.display='flex';"
+                  alt="Aetherfox Browser Icon"
+                  class="w-14 h-14 rounded-2xl object-cover ring-1 ring-white/15 shadow-lg"
+                />
+                <div id="af-fallback-icon" style="display:none;" class="w-14 h-14 rounded-2xl items-center justify-center bg-gradient-to-br from-sky-500/25 via-indigo-500/20 to-orange-500/25 border border-white/15 text-2xl shadow-lg">
+                  🦊
+                </div>
+              </div>
+
+              <div class="flex flex-wrap justify-end items-center gap-2">
+                <span id="af-version-badge" class="px-2.5 py-1 text-xs font-mono font-semibold rounded-full bg-white/10 text-slate-200 border border-white/10">
+                  v1.0.0
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/25">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  Android Live
+                </span>
+              </div>
+            </div>
+
+            <h3 class="font-display text-2xl font-bold text-white mb-2">Aetherfox Browser</h3>
+            <p class="text-slate-300/85 text-sm leading-relaxed mb-5">
+              A high-performance, privacy-first browser built with Mozilla GeckoView, Zen Browser UI design, and a memory-safe Rust core (<code>aether_core</code>) featuring built-in uBlock Origin and URL sanitization.
+            </p>
+          </div>
+
+          <div>
+            <!-- Tech Chips + Live Download Counter -->
+            <div class="flex flex-wrap items-center gap-2 mb-6 font-mono text-xs">
+              <span class="px-3 py-1 rounded-full bg-white/5 text-slate-300 border border-white/10">Rust Core</span>
+              <span class="px-3 py-1 rounded-full bg-white/5 text-slate-300 border border-white/10">GeckoView</span>
+              <span id="af-downloads-chip" class="px-3 py-1 rounded-full bg-sky-500/10 text-sky-300 border border-sky-400/20 hidden">
+                0 Downloads
+              </span>
+            </div>
+
+            <!-- Card Actions -->
+            <div class="flex flex-wrap items-center justify-between gap-2.5 pt-4 border-t border-white/10">
+              <a id="af-download-btn" href="https://github.com/Adyan06BD/Aetherfox/releases/latest" target="_blank" class="m3-btn-filled px-4 py-2.5 text-xs font-bold inline-flex items-center gap-1.5">
+                <span class="material-symbols-rounded text-[16px]">download</span>
+                Get Android APK
+              </a>
+              <div class="flex items-center gap-2">
+                <a href="https://github.com/Adyan06BD/Aetherfox" target="_blank" class="m3-btn-tonal px-3.5 py-2.5 text-xs font-semibold inline-flex items-center gap-1">
+                  GitHub
+                  <span class="material-symbols-rounded text-[15px]">arrow_outward</span>
+                </a>
+                <button onclick="openProjectModal('aetherfox')" class="m3-btn-tonal px-3.5 py-2.5 text-xs font-semibold inline-flex items-center gap-1">
+                  <span class="material-symbols-rounded text-[15px]">tune</span>
+                  Specs
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT CARD 2: LIPIX -->
+        <article id="lipix-card" class="m3-card p-7 flex flex-col justify-between project-item" data-tags="dev rust linux windows" data-title="lipix input engine bengali">
+          <div>
+            <div class="flex justify-between items-start gap-4 mb-5">
+              <img src="lipix-icon.png" alt="Lipix Icon" class="w-14 h-14 rounded-2xl object-contain ring-1 ring-white/10 p-1 bg-black/20" /> 
               <span class="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/25">
                 <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
                 In Development
@@ -310,7 +441,7 @@
             </div>
 
             <h3 class="font-display text-2xl font-bold text-white mb-2">Lipix Input Engine</h3>
-            <p class="text-slate-300/85 text-sm leading-relaxed mb-6">
+            <p class="text-slate-300/85 text-sm leading-relaxed mb-5">
               A zero-bloat, cross-platform phonetic Bengali input method built in Rust for Linux and Windows. Engineered for instant candidate lookup, Wayland/X11 compatibility, and a clean Material UI.
             </p>
           </div>
@@ -332,39 +463,6 @@
               <button onclick="openProjectModal('lipix')" class="m3-btn-tonal px-4 py-2.5 text-xs font-semibold inline-flex items-center gap-1.5">
                 <span class="material-symbols-rounded text-[16px]">tune</span>
                 Inspect Specs
-              </button>
-            </div>
-          </div>
-        </article>
-
-        <!-- PROJECT CARD 2: UPCOMING SLOT -->
-        <article class="m3-card p-7 flex flex-col justify-between border-dashed project-item" data-tags="upcoming" data-title="future forgebd release utility">
-          <div>
-            <div class="flex justify-between items-start gap-4 mb-5">
-              <div class="w-12 h-12 rounded-2xl flex items-center justify-center bg-white/5 text-slate-300 border border-white/10">
-                <span class="material-symbols-rounded">add_circle</span>
-              </div>
-              <span class="px-3 py-1 text-xs font-semibold rounded-full bg-purple-500/15 text-purple-300 border border-purple-400/25">
-                Coming Soon
-              </span>
-            </div>
-
-            <h3 class="font-display text-2xl font-bold text-slate-200 mb-2">Next ForgeBD Release</h3>
-            <p class="text-slate-400 text-sm leading-relaxed mb-6">
-              Reserved slot for the next open-source desktop utility or Linux workflow tool. Ready to ship with prebuilt binaries, documentation, and live release notes.
-            </p>
-          </div>
-
-          <div>
-            <div class="flex flex-wrap gap-2 mb-6 font-mono text-xs">
-              <span class="px-3 py-1 rounded-full bg-white/5 text-slate-400">Open Source</span>
-              <span class="px-3 py-1 rounded-full bg-white/5 text-slate-400">Cross-Platform</span>
-            </div>
-
-            <div class="flex items-center justify-between pt-4 border-t border-white/10">
-              <span class="text-xs font-mono text-slate-400">Status: Blueprinting</span>
-              <button onclick="openProjectModal('upcoming')" class="m3-btn-tonal px-4 py-2 text-xs font-semibold">
-                View Pipeline
               </button>
             </div>
           </div>
@@ -394,12 +492,12 @@
         <div class="p-5 rounded-3xl bg-white/[0.03] border border-white/5">
           <span class="material-symbols-rounded mb-3" style="color: var(--md-primary); font-size: 26px;">shield_lock</span>
           <h3 class="font-display font-bold text-white text-base mb-1">Offline-First Privacy</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">Your keystrokes, dictionaries, and local workflows stay strictly on your machine.</p>
+          <p class="text-xs text-slate-400 leading-relaxed">Your keystrokes, browsing history, and local workflows stay strictly on your machine.</p>
         </div>
         <div class="p-5 rounded-3xl bg-white/[0.03] border border-white/5">
           <span class="material-symbols-rounded mb-3" style="color: var(--md-primary); font-size: 26px;">palette</span>
-          <h3 class="font-display font-bold text-white text-base mb-1">Expressive UI</h3>
-          <p class="text-xs text-slate-400 leading-relaxed">Modern Material You interfaces designed to blend seamlessly into Linux GNOME and Windows desktops.</p>
+          <h3 class="font-display font-bold text-white text-base mb-1">Zen + Material You</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">Floating pill toolbars and dynamic tonal surfaces crafted for Android, Linux GNOME, and Windows.</p>
         </div>
       </div>
     </section>
@@ -412,18 +510,22 @@
       <p>© 2026 <strong class="text-white">ForgeBD</strong> • Open-Source Software from Dhaka, Bangladesh 🇧🇩</p>
       <div class="flex items-center gap-4">
         <a href="https://github.com/Adyan06BD" target="_blank" class="hover:text-white transition">GitHub</a>
-        <a href="https://github.com/Adyan06BD/Lipix" target="_blank" class="hover:text-white transition">Lipix Repo</a>
+        <a href="https://github.com/Adyan06BD/Aetherfox" target="_blank" class="hover:text-white transition">Aetherfox</a>
+        <a href="https://github.com/Adyan06BD/Lipix" target="_blank" class="hover:text-white transition">Lipix</a>
       </div>
     </div>
   </footer>
 
   <!-- Material You Interactive Project Specs Modal -->
   <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
-    <div class="m3-surface rounded-[32px] max-w-lg w-full p-7 shadow-2xl relative animate-[fadeIn_0.2s_ease-out]">
+    <div class="zen-pill-bar rounded-[32px] max-w-lg w-full p-7 shadow-2xl relative animate-[fadeIn_0.2s_ease-out]">
       <div class="flex justify-between items-start mb-4">
-        <div>
-          <span id="modalBadge" class="text-xs font-mono uppercase tracking-wider" style="color: var(--md-primary);">Project Specs</span>
-          <h3 id="modalTitle" class="font-display text-2xl font-bold text-white mt-1">Project Title</h3>
+        <div class="flex items-center gap-3.5">
+          <img id="modalIcon" src="aetherfox-icon.png" onerror="this.style.display='none'" alt="Project Icon" class="w-11 h-11 rounded-2xl object-cover ring-1 ring-white/15" />
+          <div>
+            <span id="modalBadge" class="text-xs font-mono uppercase tracking-wider" style="color: var(--md-primary);">Project Specs</span>
+            <h3 id="modalTitle" class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">Project Title</h3>
+          </div>
         </div>
         <button onclick="closeProjectModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
           <span class="material-symbols-rounded">close</span>
@@ -436,10 +538,10 @@
       <div class="mb-5">
         <div class="flex justify-between text-xs mb-1.5">
           <span class="text-slate-400">Development Milestone</span>
-          <span id="modalProgressText" class="font-mono font-semibold text-white">45%</span>
+          <span id="modalProgressText" class="font-mono font-semibold text-white">75%</span>
         </div>
         <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden">
-          <div id="modalProgressBar" class="h-full rounded-full transition-all duration-500" style="width: 45%; background-color: var(--md-primary);"></div>
+          <div id="modalProgressBar" class="h-full rounded-full transition-all duration-500" style="width: 75%; background-color: var(--md-primary);"></div>
         </div>
       </div>
 
@@ -447,7 +549,7 @@
 
       <div class="flex justify-end gap-3">
         <button onclick="closeProjectModal()" class="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/15 text-xs font-semibold text-white">Close</button>
-        <a id="modalLink" href="https://github.com/Adyan06BD" target="_blank" class="m3-btn-filled px-5 py-2.5 text-xs font-bold inline-flex items-center gap-1.5">
+        <a id="modalLink" href="https://github.com/Adyan06BD/Aetherfox" target="_blank" class="m3-btn-filled px-5 py-2.5 text-xs font-bold inline-flex items-center gap-1.5">
           Open on GitHub <span class="material-symbols-rounded text-[16px]">open_in_new</span>
         </a>
       </div>
@@ -455,13 +557,13 @@
   </div>
 
   <!-- Material You Snackbar Toast -->
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full m3-surface shadow-2xl text-xs font-medium text-white flex items-center gap-2 opacity-0 pointer-events-none transition-opacity duration-300">
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full zen-pill-bar shadow-2xl text-xs font-medium text-white flex items-center gap-2 opacity-0 pointer-events-none transition-opacity duration-300">
     <span class="material-symbols-rounded text-emerald-400 text-[18px]">check_circle</span>
     <span id="toastMsg">Link copied to clipboard!</span>
   </div>
 
   <script>
-    // 1. Material You Dynamic Theme Switcher
+    // 1. Zen / Material You Dynamic Theme Switcher
     function setTheme(themeName) {
       document.documentElement.setAttribute('data-theme', themeName);
       localStorage.setItem('forgebd-theme', themeName);
@@ -469,7 +571,16 @@
     const savedTheme = localStorage.getItem('forgebd-theme');
     if (savedTheme) setTheme(savedTheme);
 
-    // 2. Category Filter & Live Search
+    // 2. Subtle Zen Spotlight Hover Effect on Cards
+    document.querySelectorAll('.m3-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+      });
+    });
+
+    // 3. Category Filter & Live Search
     let activeTag = 'all';
     function setFilter(tag, btn) {
       activeTag = tag;
@@ -490,9 +601,25 @@
       });
     }
 
-    // 3. Interactive Project Modal Data
+    // 4. Interactive Project Modal Data
     const projectDetails = {
+      aetherfox: {
+        icon: 'aetherfox-icon.png',
+        badge: 'RUST CORE • GECKOVIEW • ZEN UI',
+        title: 'Aetherfox Cross-Platform Browser',
+        desc: 'Built at the intersection of Mozilla GeckoView, Zen Browser UI design, and a memory-safe Rust core (aether_core) for HTTPS enforcement, tracker blocking, and URL parameter sanitization.',
+        progress: '75% — Android Live • Windows & Linux Desktop Next',
+        percent: '75%',
+        link: 'https://github.com/Adyan06BD/Aetherfox',
+        features: [
+          '✓ Android App (com.aetherfox.browser) with GeckoView & full .xpi WebExtensions (uBlock Origin pre-installed)',
+          '✓ Zen UI vertical/grid tabs, Material You theming, Mozilla FxA Sync & Aether Magic Hub',
+          '✓ Rust aether_core: enforce_https, is_tracker_or_ad & sanitize_url stripping',
+          '⏳ Desktop CLI/Shell (aetherfox_desktop) for Linux Flatpak & Windows .exe in active build'
+        ]
+      },
       lipix: {
+        icon: 'lipix-icon.png',
         badge: 'RUST • LINUX & WINDOWS',
         title: 'Lipix Phonetic Input Engine',
         desc: 'Built to deliver fast, low-memory Bengali phonetic typing across modern Wayland/X11 Linux desktops and Windows without bloated background services.',
@@ -505,32 +632,22 @@
           '✓ Native system tray switching & keyboard shortcut support',
           '✓ Licensed under GNU GPLv3 (Free & Open Source)'
         ]
-      },
-      upcoming: {
-        badge: 'FORGEBD PIPELINE',
-        title: 'Upcoming Open-Source Release',
-        desc: 'Next utility currently in the architecture and prototyping phase at ForgeBD. Stay tuned on GitHub for initial commits and alpha builds.',
-        progress: '15% — Architecture & Design',
-        percent: '15%',
-        link: 'https://github.com/Adyan06BD',
-        features: [
-          '• Lightweight native desktop footprint',
-          '• Material You expressive dark interface',
-          '• Zero tracking or cloud lock-in'
-        ]
       }
     };
 
     function openProjectModal(id) {
       const data = projectDetails[id];
       if (!data) return;
+      const modalIcon = document.getElementById('modalIcon');
+      modalIcon.style.display = 'block';
+      modalIcon.src = data.icon;
       document.getElementById('modalBadge').innerText = data.badge;
       document.getElementById('modalTitle').innerText = data.title;
       document.getElementById('modalDesc').innerText = data.desc;
       document.getElementById('modalProgressText').innerText = data.progress;
       document.getElementById('modalProgressBar').style.width = data.percent;
       document.getElementById('modalLink').href = data.link;
-      document.getElementById('modalFeatures').innerHTML = data.features.map(f => `<li class="flex items-center gap-2">${f}</li>`).join('');
+      document.getElementById('modalFeatures').innerHTML = data.features.map(f => `<li class="flex items-start gap-2">${f}</li>`).join('');
       const modal = document.getElementById('projectModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -542,18 +659,36 @@
       modal.classList.remove('flex');
     }
 
-    // Close modal on backdrop click
     document.getElementById('projectModal').addEventListener('click', (e) => {
       if (e.target.id === 'projectModal') closeProjectModal();
     });
 
-    // 4. Share / Copy Link Snackbar
+    // 5. Share / Copy Link Snackbar
     function shareSite() {
       navigator.clipboard.writeText(window.location.href);
       const toast = document.getElementById('toast');
       toast.classList.remove('opacity-0');
       setTimeout(() => toast.classList.add('opacity-0'), 2600);
     }
+
+    // 6. Auto-Sync Aetherfox Latest Release, Direct APK Link & Download Count from GitHub API
+    fetch('https://api.github.com/repos/Adyan06BD/Aetherfox/releases/latest')
+      .then(res => res.json())
+      .then(data => {
+        if (data.tag_name) {
+          document.getElementById('af-version-badge').textContent = data.tag_name;
+        }
+        if (data.assets && data.assets.length > 0) {
+          const apkAsset = data.assets.find(a => a.name.endsWith('.apk')) || data.assets[0];
+          document.getElementById('af-download-btn').href = apkAsset.browser_download_url;
+          if (typeof apkAsset.download_count === 'number') {
+            const dlChip = document.getElementById('af-downloads-chip');
+            dlChip.textContent = `${apkAsset.download_count} APK Downloads`;
+            dlChip.classList.remove('hidden');
+          }
+        }
+      })
+      .catch(() => {});
   </script>
 </body>
 </html>
