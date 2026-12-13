@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>ForgeBD — Open-Source Software Lab</title>
-  <meta name="description" content="ForgeBD — High-performance browsers, phonetic input engines, and open-source utilities for Android, Linux, and Windows." />
+  <title>ForgeBD — Next-Gen Open-Source Systems Lab</title>
+  <meta name="description" content="ForgeBD — High-performance browsers, Rust phonetic engines, and open-source systems built in Dhaka, Bangladesh." />
   <link rel="icon" type="image/png" href="icon.png" />
 
-  <!-- Fonts: Outfit (Display) + Plus Jakarta Sans (UI) + JetBrains Mono (Code/Tags) -->
+  <!-- Fonts: Syne (Massive Industrial Display) + Space Grotesk + Plus Jakarta Sans + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 
   <!-- Material Symbols Rounded -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0" />
@@ -22,8 +22,9 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
-            display: ['"Outfit"', 'system-ui', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+            hero: ['"Syne"', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace'],
           }
         }
@@ -32,236 +33,200 @@
   </script>
 
   <style>
-    /* Material You (M3) + Zen UI Tonal Tokens */
-    :root, [data-theme="zen"] {
-      --md-bg: #06080d;
-      --md-surface: rgba(14, 19, 30, 0.78);
-      --md-surface-card: #0e131f;
-      --md-surface-hover: #141b2c;
-      --md-primary: #38bdf8;
-      --md-on-primary: #032538;
-      --md-primary-container: rgba(56, 189, 248, 0.14);
-      --md-on-primary-container: #bae6fd;
-      --md-accent: #fb923c;
-      --md-outline: rgba(255, 255, 255, 0.08);
-      --md-glow-1: rgba(56, 189, 248, 0.16);
-      --md-glow-2: rgba(251, 146, 60, 0.12);
-    }
-
-    [data-theme="cyan"] {
-      --md-bg: #060a0f;
-      --md-surface: rgba(13, 21, 29, 0.8);
-      --md-surface-card: #0d1620;
-      --md-surface-hover: #13202e;
-      --md-primary: #5ce1e6;
-      --md-on-primary: #003133;
-      --md-primary-container: rgba(92, 225, 230, 0.14);
-      --md-on-primary-container: #a5f3fc;
-      --md-accent: #818cf8;
-      --md-outline: rgba(255, 255, 255, 0.08);
-      --md-glow-1: rgba(92, 225, 230, 0.16);
-      --md-glow-2: rgba(129, 140, 248, 0.12);
+    :root, [data-theme="tactical"] {
+      --bg: #050608;
+      --surface: #0b0d12;
+      --surface-elevated: #11141c;
+      --accent: #38bdf8;
+      --accent-2: #f97316;
+      --on-accent: #031520;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --glow: rgba(56, 189, 248, 0.16);
     }
 
     [data-theme="bengal"] {
-      --md-bg: #050a08;
-      --md-surface: rgba(11, 22, 17, 0.82);
-      --md-surface-card: #0c1813;
-      --md-surface-hover: #12241c;
-      --md-primary: #4ade80;
-      --md-on-primary: #022914;
-      --md-primary-container: rgba(74, 222, 128, 0.14);
-      --md-on-primary-container: #bbf7d0;
-      --md-accent: #fb7185;
-      --md-outline: rgba(74, 222, 128, 0.13);
-      --md-glow-1: rgba(74, 222, 128, 0.15);
-      --md-glow-2: rgba(251, 113, 133, 0.12);
+      --bg: #040806;
+      --surface: #09120e;
+      --surface-elevated: #0f1d17;
+      --accent: #22c55e;
+      --accent-2: #f43f5e;
+      --on-accent: #021c0b;
+      --border: rgba(34, 197, 94, 0.14);
+      --border-strong: rgba(34, 197, 94, 0.3);
+      --glow: rgba(34, 197, 94, 0.16);
     }
 
-    [data-theme="amethyst"] {
-      --md-bg: #09070f;
-      --md-surface: rgba(18, 14, 31, 0.82);
-      --md-surface-card: #130f21;
-      --md-surface-hover: #1b1530;
-      --md-primary: #d0bcff;
-      --md-on-primary: #2e1563;
-      --md-primary-container: rgba(208, 188, 255, 0.15);
-      --md-on-primary-container: #ede9fe;
-      --md-accent: #f472b6;
-      --md-outline: rgba(208, 188, 255, 0.13);
-      --md-glow-1: rgba(208, 188, 255, 0.17);
-      --md-glow-2: rgba(244, 114, 182, 0.12);
+    [data-theme="volt"] {
+      --bg: #060606;
+      --surface: #0e0e0e;
+      --surface-elevated: #161616;
+      --accent: #d9f99d;
+      --accent-2: #38bdf8;
+      --on-accent: #141c04;
+      --border: rgba(217, 249, 157, 0.14);
+      --border-strong: rgba(217, 249, 157, 0.3);
+      --glow: rgba(217, 249, 157, 0.15);
     }
 
     * {
-      -webkit-tap-highlight-color: transparent;
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
 
     html {
       scroll-behavior: smooth;
-      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     }
 
     body {
-      background-color: var(--md-bg);
-      color: #f1f5f9;
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      transition: background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      background-color: var(--bg);
+      color: #f4f4f5;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       overflow-x: hidden;
+      transition: background-color 0.4s ease;
     }
 
-    /* Ambient Orbs with Gentle Float Animation */
-    @keyframes floatSlow {
-      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-      50% { transform: translate3d(18px, -22px, 0) scale(1.06); }
+    /* Tactical Micro-Grid Background */
+    .tactical-grid {
+      background-size: 48px 48px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
     }
 
-    .orb-primary {
-      background: radial-gradient(circle, var(--md-glow-1) 0%, transparent 70%);
-      animation: floatSlow 14s ease-in-out infinite;
-      transition: background 0.5s ease;
+    /* Glass Header */
+    .glass-nav {
+      background: rgba(8, 10, 14, 0.82);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
     }
 
-    .orb-accent {
-      background: radial-gradient(circle, var(--md-glow-2) 0%, transparent 70%);
-      animation: floatSlow 18s ease-in-out infinite reverse;
-      transition: background 0.5s ease;
-    }
-
-    /* Zen Frosted Glass Pill */
-    .zen-glass {
-      background: var(--md-surface);
-      backdrop-filter: blur(22px) saturate(165%);
-      -webkit-backdrop-filter: blur(22px) saturate(165%);
-      border: 1px solid var(--md-outline);
-      box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.7), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
-      transition: background-color 0.35s ease, border-color 0.35s ease;
-    }
-
-    /* Tactile Material You Cards */
-    .m3-card {
-      background-color: var(--md-surface-card);
-      border: 1px solid var(--md-outline);
-      border-radius: 28px;
+    /* GenCherry-Inspired Sharp + Rounded Hybrid Cards */
+    .gc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
       position: relative;
       overflow: hidden;
-      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
       transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-                  background-color 0.3s ease,
                   border-color 0.3s ease,
+                  background-color 0.3s ease,
                   box-shadow 0.35s ease;
     }
 
-    /* Desktop Mouse Spotlight */
-    .m3-card::before {
+    .gc-card::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(520px circle at var(--mouse-x, 50%) var(--mouse-y, 0%), rgba(255, 255, 255, 0.06), transparent 45%);
+      background: radial-gradient(480px circle at var(--mx, 50%) var(--my, 0%), rgba(255,255,255,0.06), transparent 45%);
       opacity: 0;
-      transition: opacity 0.35s ease;
+      transition: opacity 0.3s ease;
       pointer-events: none;
     }
 
     @media (hover: hover) {
-      .m3-card:hover::before {
-        opacity: 1;
-      }
-      .m3-card:hover {
-        transform: translateY(-5px);
-        background-color: var(--md-surface-hover);
-        border-color: var(--md-primary);
-        box-shadow: 0 22px 45px -18px var(--md-glow-1), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+      .gc-card:hover::after { opacity: 1; }
+      .gc-card:hover {
+        transform: translateY(-4px);
+        background: var(--surface-elevated);
+        border-color: var(--accent);
+        box-shadow: 0 24px 48px -20px var(--glow);
       }
     }
 
-    /* Tactile Buttons */
-    .m3-btn-filled {
-      background-color: var(--md-primary);
-      color: var(--md-on-primary);
+    /* Primary Action Button with Diagonal Cut / Pill Feel */
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--on-accent);
       border-radius: 9999px;
-      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), filter 0.2s ease, box-shadow 0.25s ease;
+      font-weight: 700;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.2s ease, box-shadow 0.25s ease;
     }
     @media (hover: hover) {
-      .m3-btn-filled:hover {
+      .btn-primary:hover {
         filter: brightness(1.08);
         transform: translateY(-1px);
-        box-shadow: 0 10px 24px -6px var(--md-glow-1);
+        box-shadow: 0 12px 28px -8px var(--glow);
       }
     }
-    .m3-btn-filled:active {
-      transform: scale(0.96);
-    }
+    .btn-primary:active { transform: scale(0.97); }
 
-    .m3-btn-tonal {
-      background-color: var(--md-primary-container);
-      color: var(--md-on-primary-container);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-strong);
+      color: #f4f4f5;
       border-radius: 9999px;
-      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, border-color 0.2s ease;
+      transition: all 0.2s ease;
     }
     @media (hover: hover) {
-      .m3-btn-tonal:hover {
-        border-color: var(--md-primary);
-        transform: translateY(-1px);
+      .btn-outline:hover {
+        border-color: var(--accent);
+        background: rgba(255, 255, 255, 0.07);
       }
     }
-    .m3-btn-tonal:active {
-      transform: scale(0.96);
+    .btn-outline:active { transform: scale(0.97); }
+
+    /* Infinite Marquee Strip (GenCherry Partner/Tech Ticker Style) */
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
     }
 
     /* Filter Chips */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    .m3-chip {
-      background-color: var(--md-surface-card);
-      border: 1px solid var(--md-outline);
-      color: #94a3b8;
+    .filter-tab {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: #a1a1aa;
       border-radius: 9999px;
       white-space: nowrap;
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: all 0.22s ease;
     }
-    .m3-chip:hover {
-      color: #f8fafc;
-      border-color: rgba(255, 255, 255, 0.2);
-    }
-    .m3-chip.active {
-      background-color: var(--md-primary);
-      color: var(--md-on-primary);
-      border-color: var(--md-primary);
+    .filter-tab.active {
+      background: var(--accent);
+      color: var(--on-accent);
+      border-color: var(--accent);
       font-weight: 700;
-      box-shadow: 0 6px 18px -6px var(--md-glow-1);
     }
 
-    /* Scroll Reveal Entrance Animation */
+    /* Scroll Reveal */
     .reveal {
       opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(20px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
     }
 
-    /* Smooth Modal & Bottom Sheet Transitions */
-    #projectModal {
+    /* Modal / Mobile Drawer Transition */
+    #specModal {
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.28s ease;
+      transition: opacity 0.25s ease;
     }
-    #projectModal.open {
+    #specModal.open {
       opacity: 1;
       pointer-events: auto;
     }
-    #modalSheet {
-      transform: translateY(28px) scale(0.98);
-      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    #specPanel {
+      transform: translateY(24px);
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    #projectModal.open #modalSheet {
-      transform: translateY(0) scale(1);
+    #specModal.open #specPanel {
+      transform: translateY(0);
     }
 
     .material-symbols-rounded {
@@ -270,239 +235,333 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between relative pb-24 md:pb-12 selection:bg-sky-400/25">
+<body class="min-h-screen flex flex-col justify-between tactical-grid selection:bg-sky-400/25">
 
-  <!-- Ambient Mesh Orbs -->
-  <div class="fixed -top-36 left-1/2 -translate-x-1/2 w-[560px] h-[420px] rounded-full orb-primary pointer-events-none z-0 blur-3xl"></div>
-  <div class="fixed bottom-0 right-0 w-[440px] h-[440px] rounded-full orb-accent pointer-events-none z-0 blur-3xl"></div>
-
-  <!-- Top Zen Floating Glass Navbar (Desktop & Mobile) -->
-  <header class="sticky top-3.5 z-40 px-4 sm:px-6">
-    <div class="max-w-5xl mx-auto zen-glass rounded-full px-3.5 sm:px-5 py-2 flex justify-between items-center">
-      <!-- Brand -->
-      <a href="#top" class="flex items-center gap-2.5 group">
+  <!-- Sticky Top Header (GenCherry Clean Bar) -->
+  <header class="sticky top-0 z-40 glass-nav">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- Brand Mark -->
+      <a href="#top" class="flex items-center gap-3 group">
         <div class="relative">
-          <img src="icon.png" alt="ForgeBD" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full object-cover ring-1 ring-white/15 group-hover:scale-105 transition-transform duration-300" />
-          <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#0b0f19]"></span>
+          <img src="icon.png" alt="ForgeBD" class="w-9 h-9 rounded-xl object-cover ring-1 ring-white/15 group-hover:scale-105 transition-transform" />
+          <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#050608]"></span>
         </div>
-        <span class="font-display font-bold text-base sm:text-lg tracking-tight text-white">
-          FORGE<span style="color: var(--md-primary);">BD</span>
-        </span>
+        <div>
+          <span class="font-display font-bold text-lg tracking-wider text-white block leading-none">
+            FORGE<span style="color: var(--accent);">BD</span>
+          </span>
+          <span class="text-[10px] font-mono text-zinc-400 tracking-widest uppercase">Systems Lab</span>
+        </div>
       </a>
 
-      <!-- Desktop Center Nav Pill -->
-      <nav class="hidden md:flex items-center gap-1 text-xs font-semibold text-slate-300 bg-black/35 p-1 rounded-full border border-white/5">
-        <a href="#apps" class="px-4 py-1.5 rounded-full hover:bg-white/10 hover:text-white transition">Releases</a>
-        <a href="#aetherfox" class="flex items-center gap-1.5 px-4 py-1.5 rounded-full hover:bg-white/10 hover:text-white transition">
-          <img src="aetherfox-icon.png" onerror="this.style.display='none'" alt="" class="w-4 h-4 rounded-full object-cover" />
-          Aetherfox
-        </a>
-        <a href="#lipix" class="flex items-center gap-1.5 px-4 py-1.5 rounded-full hover:bg-white/10 hover:text-white transition">
-          <img src="lipix-icon.png" onerror="this.style.display='none'" alt="" class="w-4 h-4 rounded-full object-cover" />
-          Lipix
-        </a>
-        <a href="#philosophy" class="px-4 py-1.5 rounded-full hover:bg-white/10 hover:text-white transition">Lab</a>
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-7 text-xs font-mono uppercase tracking-wider text-zinc-300">
+        <a href="#products" class="hover:text-white transition">Products</a>
+        <a href="#architecture" class="hover:text-white transition">Core Tech</a>
+        <a href="#roadmap" class="hover:text-white transition">Timeline</a>
+        <a href="https://github.com/Adyan06BD" target="_blank" class="hover:text-white transition">GitHub</a>
       </nav>
 
-      <!-- Theme Switcher + Share -->
-      <div class="flex items-center gap-2">
-        <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-black/40 border border-white/10" title="Switch Theme">
-          <button onclick="setTheme('zen')" aria-label="Zen Blue" class="w-3.5 h-3.5 rounded-full bg-[#38bdf8] hover:scale-125 active:scale-110 transition"></button>
-          <button onclick="setTheme('cyan')" aria-label="Cyber Cyan" class="w-3.5 h-3.5 rounded-full bg-[#5ce1e6] hover:scale-125 active:scale-110 transition"></button>
-          <button onclick="setTheme('bengal')" aria-label="Bengal Emerald" class="w-3.5 h-3.5 rounded-full bg-[#4ade80] hover:scale-125 active:scale-110 transition"></button>
-          <button onclick="setTheme('amethyst')" aria-label="Amethyst" class="w-3.5 h-3.5 rounded-full bg-[#d0bcff] hover:scale-125 active:scale-110 transition"></button>
+      <!-- Right Controls: Palette Dots + Get In Touch / GitHub CTA + Mobile Menu -->
+      <div class="flex items-center gap-2.5">
+        <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10" title="Switch Lab Theme">
+          <button onclick="setTheme('tactical')" aria-label="Tactical Blue" class="w-3.5 h-3.5 rounded-full bg-[#38bdf8] hover:scale-125 transition"></button>
+          <button onclick="setTheme('bengal')" aria-label="Bengal Emerald" class="w-3.5 h-3.5 rounded-full bg-[#22c55e] hover:scale-125 transition"></button>
+          <button onclick="setTheme('volt')" aria-label="Cyber Volt" class="w-3.5 h-3.5 rounded-full bg-[#d9f99d] hover:scale-125 transition"></button>
         </div>
 
-        <button onclick="shareSite()" aria-label="Share Site" class="w-8 h-8 sm:w-auto sm:px-3.5 sm:py-1.5 rounded-full m3-btn-tonal flex items-center justify-center gap-1.5 text-xs font-semibold">
-          <span class="material-symbols-rounded text-[17px]">share</span>
-          <span class="hidden sm:inline">Share</span>
+        <a href="https://github.com/Adyan06BD/Aetherfox/releases/latest" target="_blank" class="hidden sm:inline-flex btn-primary px-4 py-2 text-xs font-mono uppercase tracking-wider items-center gap-1.5">
+          <span>Download APK</span>
+          <span class="material-symbols-rounded text-[16px]">north_east</span>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button onclick="toggleMobileMenu()" aria-label="Open Menu" class="md:hidden w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white">
+          <span id="menuIcon" class="material-symbols-rounded">menu</span>
         </button>
       </div>
     </div>
+
+    <!-- Mobile Dropdown Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-[#080a0f]/95 backdrop-blur-xl px-5 py-5 space-y-3">
+      <a href="#products" onclick="toggleMobileMenu()" class="block py-2 text-sm font-mono uppercase tracking-wider text-zinc-200">01 // Products & Releases</a>
+      <a href="#architecture" onclick="toggleMobileMenu()" class="block py-2 text-sm font-mono uppercase tracking-wider text-zinc-200">02 // Rust & Gecko Core</a>
+      <a href="#roadmap" onclick="toggleMobileMenu()" class="block py-2 text-sm font-mono uppercase tracking-wider text-zinc-200">03 // Lab Timeline</a>
+      <a href="https://github.com/Adyan06BD" target="_blank" class="block py-2 text-sm font-mono uppercase tracking-wider" style="color: var(--accent);">04 // GitHub (@Adyan06BD) ↗</a>
+    </div>
   </header>
 
-  <!-- Main Content -->
-  <main id="top" class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-10 sm:pt-16 w-full">
+  <!-- HERO SECTION (GenCherry Full-Viewport Split with Interactive 3D Telemetry Wireframe) -->
+  <section id="top" class="relative overflow-hidden border-b border-white/10">
+    <!-- Interactive 3D Wireframe Globe / Mesh Canvas behind Hero -->
+    <canvas id="heroCanvas" class="absolute inset-0 w-full h-full opacity-45 pointer-events-none"></canvas>
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-[#050608]/50 to-[#050608] pointer-events-none"></div>
 
-    <!-- Responsive Hero Section -->
-    <section class="text-center max-w-3xl mx-auto mb-14 sm:mb-20 reveal visible">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 mb-6 rounded-full zen-glass text-[11px] sm:text-xs font-mono tracking-wide text-slate-300">
-        <span class="w-2 h-2 rounded-full animate-pulse" style="background-color: var(--md-primary);"></span>
-        DHAKA, BANGLADESH 🇧🇩 • OPEN-SOURCE LAB
-      </div>
-
-      <h1 class="font-display font-extrabold tracking-tight text-white leading-[1.1] mb-5" style="font-size: clamp(2.1rem, 5vw, 3.75rem);">
-        Fast, Private Software for <span style="color: var(--md-primary);">Every Screen.</span>
-      </h1>
-
-      <p class="text-slate-400 text-sm sm:text-lg leading-relaxed max-w-2xl mx-auto mb-8 px-1">
-        An independent engineering lab crafting zero-bloat browsers, phonetic typing engines, and native tools powered by Rust & Gecko for Android, Linux, and Windows.
-      </p>
-
-      <!-- App Launcher Dock (2-Col Grid on Phone, Floating Pill Row on Desktop) -->
-      <div class="grid grid-cols-2 sm:inline-flex gap-2.5 sm:gap-3 w-full sm:w-auto mb-8">
-        <a href="#aetherfox" class="flex items-center gap-3 p-2.5 sm:pr-5 rounded-2xl sm:rounded-full zen-glass hover:border-white/25 transition group text-left">
-          <img src="aetherfox-icon.png" onerror="this.src='icon.png'" alt="Aetherfox" class="w-10 h-10 rounded-xl sm:rounded-full object-cover shrink-0 group-hover:scale-105 transition-transform" />
-          <div class="min-w-0">
-            <div class="font-display text-xs sm:text-sm font-bold text-white truncate">Aetherfox</div>
-            <div class="text-[11px] font-mono text-emerald-400 truncate">Android Live</div>
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-16 sm:pt-20 sm:pb-24">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <!-- Left Column: Massive Editorial Typography -->
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] font-mono uppercase tracking-widest text-zinc-300 mb-6">
+            <span class="w-2 h-2 rounded-full animate-pulse" style="background-color: var(--accent);"></span>
+            DHAKA, BANGLADESH 🇧🇩 • OPEN-SOURCE ENGINEERING
           </div>
-        </a>
 
-        <a href="#lipix" class="flex items-center gap-3 p-2.5 sm:pr-5 rounded-2xl sm:rounded-full zen-glass hover:border-white/25 transition group text-left">
-          <img src="lipix-icon.png" onerror="this.src='icon.png'" alt="Lipix" class="w-10 h-10 rounded-xl sm:rounded-full object-cover shrink-0 group-hover:scale-105 transition-transform" />
-          <div class="min-w-0">
-            <div class="font-display text-xs sm:text-sm font-bold text-white truncate">Lipix IME</div>
-            <div class="text-[11px] font-mono text-amber-300 truncate">Rust Engine</div>
+          <h1 class="font-hero font-extrabold uppercase tracking-tight text-white leading-[0.98] mb-5" style="font-size: clamp(2.5rem, 6.2vw, 4.75rem);">
+            NEXT—GEN<br />
+            <span style="color: var(--accent);">OPEN SYSTEMS.</span>
+          </h1>
+
+          <p class="text-zinc-300 text-sm sm:text-lg leading-relaxed max-w-xl mb-8">
+            Forging privacy-first browsers, memory-safe Rust cores, and zero-bloat native utilities engineered for <strong class="text-white">Android</strong>, <strong class="text-white">Linux</strong>, and <strong class="text-white">Windows</strong>.
+          </p>
+
+          <!-- Primary CTAs -->
+          <div class="flex flex-col sm:flex-row gap-3.5 mb-10">
+            <a href="#products" class="btn-primary px-7 py-3.5 text-xs sm:text-sm font-mono uppercase tracking-wider inline-flex items-center justify-center gap-2">
+              <span class="material-symbols-rounded text-[18px]">explore</span>
+              Explore Catalog
+            </a>
+            <a href="https://github.com/Adyan06BD/Aetherfox" target="_blank" class="btn-outline px-7 py-3.5 text-xs sm:text-sm font-mono uppercase tracking-wider inline-flex items-center justify-center gap-2">
+              <img src="aetherfox-icon.png" onerror="this.src='icon.png'" alt="Aetherfox" class="w-5 h-5 rounded-full object-cover" />
+              Aetherfox Source
+            </a>
           </div>
-        </a>
-      </div>
 
-      <!-- Primary CTAs -->
-      <div class="flex flex-col sm:flex-row justify-center gap-3">
-        <a href="#apps" class="m3-btn-filled w-full sm:w-auto px-7 py-3.5 text-sm font-bold inline-flex items-center justify-center gap-2">
-          <span class="material-symbols-rounded text-[19px]">rocket_launch</span>
-          Explore Releases
-        </a>
-        <a href="https://github.com/Adyan06BD" target="_blank" class="m3-btn-tonal w-full sm:w-auto px-7 py-3.5 text-sm font-semibold inline-flex items-center justify-center gap-2">
-          <span class="material-symbols-rounded text-[19px]">terminal</span>
-          GitHub (@Adyan06BD)
-        </a>
-      </div>
-    </section>
+          <!-- GenCherry-Style Combat / Engineering Telemetry Metrics -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-6 pt-6 border-t border-white/10">
+            <div>
+              <div class="font-hero text-2xl sm:text-3xl font-extrabold text-white" data-count="100">100%</div>
+              <div class="text-[11px] font-mono uppercase text-zinc-400 mt-1">Open Source & Free</div>
+            </div>
+            <div>
+              <div class="font-hero text-2xl sm:text-3xl font-extrabold" style="color: var(--accent);">RUST</div>
+              <div class="text-[11px] font-mono uppercase text-zinc-400 mt-1">Memory-Safe Core</div>
+            </div>
+            <div>
+              <div class="font-hero text-2xl sm:text-3xl font-extrabold text-white">3 OS</div>
+              <div class="text-[11px] font-mono uppercase text-zinc-400 mt-1">Android • Linux • Win</div>
+            </div>
+          </div>
+        </div>
 
-    <!-- Software Releases Section -->
-    <section id="apps" class="mb-16 sm:mb-24 reveal">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <!-- Right Column: Featured Live Release Showcase Card (Aetherfox) -->
+        <div class="lg:col-span-5">
+          <div class="gc-card p-6 sm:p-7 border-white/15 bg-[#0b0e14]/90 backdrop-blur-xl">
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <span class="px-2.5 py-1 rounded text-[10px] font-mono font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-400/25">
+                ● Flagship Release
+              </span>
+              <span id="hero-version" class="text-xs font-mono text-zinc-400">v1.0.0-android</span>
+            </div>
+
+            <div class="flex items-center gap-4 mb-5">
+              <img src="aetherfox-icon.png" onerror="this.src='icon.png'" alt="Aetherfox Browser" class="w-16 h-16 rounded-2xl object-cover ring-1 ring-white/20 shadow-lg shrink-0" />
+              <div>
+                <h2 class="font-display text-2xl font-bold text-white">Aetherfox Browser</h2>
+                <p class="text-xs font-mono text-zinc-400 mt-0.5">GeckoView + Rust aether_core</p>
+              </div>
+            </div>
+
+            <p class="text-zinc-300 text-xs sm:text-sm leading-relaxed mb-5">
+              Hardware-accelerated Mozilla GeckoView engine paired with Zen pill UI, pre-installed uBlock Origin, and real-time Rust tracker & URL parameter stripping.
+            </p>
+
+            <!-- Live Spec Readout -->
+            <div class="grid grid-cols-2 gap-2.5 mb-6 font-mono text-[11px]">
+              <div class="p-3 rounded-xl bg-white/[0.03] border border-white/5">
+                <div class="text-zinc-500">EXTENSIONS</div>
+                <div class="text-white font-semibold mt-0.5">.xpi + uBlock</div>
+              </div>
+              <div class="p-3 rounded-xl bg-white/[0.03] border border-white/5">
+                <div class="text-zinc-500">PRIVACY ENGINE</div>
+                <div class="text-white font-semibold mt-0.5">Rust Core Shield</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <a id="hero-apk-btn" href="https://github.com/Adyan06BD/Aetherfox/releases/latest" target="_blank" class="btn-primary py-3 px-4 text-xs font-mono uppercase tracking-wider inline-flex items-center justify-center gap-1.5">
+                <span class="material-symbols-rounded text-[16px]">download</span>
+                Get APK
+              </a>
+              <button onclick="openSpecModal('aetherfox')" class="btn-outline py-3 px-4 text-xs font-mono uppercase tracking-wider inline-flex items-center justify-center gap-1.5">
+                Inspect Specs
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFINITE TECH & ECOSYSTEM MARQUEE (GenCherry Partner/Unit Strip Style) -->
+  <div class="border-b border-white/10 bg-[#080a0f] py-3.5 overflow-hidden">
+    <div class="marquee-track font-mono text-xs uppercase tracking-widest text-zinc-400 flex items-center gap-10">
+      <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full" style="background:var(--accent)"></span> MOZILLA GECKOVIEW</span>
+      <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full" style="background:var(--accent)"></span> RUST AETHER_CORE</span>
+      <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full" style="background:var(--accent)"></span> ZEN BROWSER UI</span>
+      <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full" style="background:var(--accent)"></span> LIPIX PHONETIC ENGINE</span>
+      <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full" style="background:var(--accent)"></span> WAYLAND & X11 NATIVE</span>
+      <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full" style="background:var(--accent)"></span> ZERO TELEMETRY</span>
+      <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full" style="background:var(--accent)"></span> MATERIAL YOU DESIGN</span>
+      <!-- Duplicate set for seamless loop -->
+      <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full" style="background:var(--accent)"></span> MOZILLA GECKOVIEW</span>
+      <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full" style="background:var(--accent)"></span> RUST AETHER_CORE</span>
+      <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full" style="background:var(--accent)"></span> ZEN BROWSER UI</span>
+      <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full" style="background:var(--accent)"></span> LIPIX PHONETIC ENGINE</span>
+      <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full" style="background:var(--accent)"></span> WAYLAND & X11 NATIVE</span>
+      <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full" style="background:var(--accent)"></span> ZERO TELEMETRY</span>
+      <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full" style="background:var(--accent)"></span> MATERIAL YOU DESIGN</span>
+    </div>
+  </div>
+
+  <!-- PRODUCT CATALOG SECTION (GenCherry Filterable System Grid) -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 w-full space-y-24">
+
+    <section id="products" class="reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
-          <span class="text-[11px] font-mono uppercase tracking-wider" style="color: var(--md-primary);">Active Builds</span>
-          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-0.5">Software Releases</h2>
+          <span class="text-xs font-mono uppercase tracking-widest" style="color: var(--accent);">// SOFTWARE CATALOG</span>
+          <h2 class="font-hero text-3xl sm:text-4xl font-extrabold uppercase text-white mt-1">Our Systems</h2>
         </div>
 
         <!-- Search Input -->
-        <div class="relative w-full sm:w-64">
-          <span class="material-symbols-rounded absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">search</span>
+        <div class="relative w-full md:w-72">
+          <span class="material-symbols-rounded absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-[18px]">search</span>
           <input
             type="text"
-            id="projectSearch"
-            oninput="filterProjects()"
-            placeholder="Search releases..."
-            class="w-full pl-10 pr-4 py-2.5 rounded-full zen-glass text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 transition"
+            id="catalogSearch"
+            oninput="filterCatalog()"
+            placeholder="Filter by system or OS..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-full bg-[#0b0d12] border border-white/10 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-sky-400 transition"
           />
         </div>
       </div>
 
-      <!-- Swipeable Filter Chips -->
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-6">
-        <button onclick="setFilter('all', this)" class="m3-chip active px-4 py-2 text-xs font-semibold">All Releases</button>
-        <button onclick="setFilter('available', this)" class="m3-chip px-4 py-2 text-xs font-semibold">Available Now</button>
-        <button onclick="setFilter('android', this)" class="m3-chip px-4 py-2 text-xs font-semibold">Android</button>
-        <button onclick="setFilter('rust', this)" class="m3-chip px-4 py-2 text-xs font-semibold">Rust Core</button>
-        <button onclick="setFilter('dev', this)" class="m3-chip px-4 py-2 text-xs font-semibold">In Development</button>
+      <!-- Category Tabs -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-8">
+        <button onclick="setTab('all', this)" class="filter-tab active px-4 py-2 text-xs font-mono uppercase tracking-wider">All Systems</button>
+        <button onclick="setTab('verified', this)" class="filter-tab px-4 py-2 text-xs font-mono uppercase tracking-wider">Live Releases</button>
+        <button onclick="setTab('android', this)" class="filter-tab px-4 py-2 text-xs font-mono uppercase tracking-wider">Android</button>
+        <button onclick="setTab('desktop', this)" class="filter-tab px-4 py-2 text-xs font-mono uppercase tracking-wider">Linux & Windows</button>
+        <button onclick="setTab('rust', this)" class="filter-tab px-4 py-2 text-xs font-mono uppercase tracking-wider">Rust Core</button>
       </div>
 
-      <!-- Cards Grid -->
-      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+      <!-- System Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
-        <!-- CARD 1: AETHERFOX BROWSER -->
-        <article id="aetherfox" class="m3-card p-6 sm:p-7 flex flex-col justify-between project-item" data-tags="available android rust linux windows browser" data-title="aetherfox browser geckoview zen rust privacy">
+        <!-- SYSTEM 01: AETHERFOX -->
+        <article class="gc-card p-6 sm:p-8 flex flex-col justify-between catalog-item" data-tags="verified android desktop rust browser" data-title="aetherfox browser geckoview zen rust">
           <div>
-            <div class="flex items-center justify-between gap-3 mb-5">
-              <div class="flex items-center gap-3.5 min-w-0">
-                <img
-                  src="aetherfox-icon.png"
-                  onerror="this.src='icon.png'"
-                  alt="Aetherfox Browser"
-                  class="w-13 h-13 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl object-cover ring-1 ring-white/15 shrink-0"
-                />
-                <div class="min-w-0">
-                  <h3 class="font-display text-xl sm:text-2xl font-bold text-white truncate">Aetherfox Browser</h3>
-                  <div class="flex items-center gap-2 mt-0.5">
-                    <span id="af-version-badge" class="text-xs font-mono text-slate-400">v1.0.0</span>
-                    <span class="text-slate-600">•</span>
-                    <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400">
-                      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                      Android Live
-                    </span>
-                  </div>
-                </div>
+            <!-- Status Badges (GenCherry "Codified / Top Product" Style) -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded text-[10px] font-mono font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-300 border border-emerald-400/25">
+                  Verified Build
+                </span>
+                <span class="px-2.5 py-1 rounded text-[10px] font-mono font-bold uppercase tracking-wider bg-white/5 text-zinc-300 border border-white/10">
+                  Flagship
+                </span>
+              </div>
+              <span id="card-af-version" class="text-xs font-mono text-zinc-400">v1.0.0</span>
+            </div>
+
+            <!-- Icon & Title -->
+            <div class="flex items-center gap-4 mb-5">
+              <img src="aetherfox-icon.png" onerror="this.src='icon.png'" alt="Aetherfox Browser" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-cover ring-1 ring-white/15 shrink-0" />
+              <div>
+                <h3 class="font-display text-2xl font-bold text-white">Aetherfox Browser</h3>
+                <p class="text-xs font-mono text-zinc-400 mt-0.5">com.aetherfox.browser • Cross-Platform</p>
               </div>
             </div>
 
-            <p class="text-slate-300/85 text-sm leading-relaxed mb-5">
-              Privacy-first browser built with Mozilla GeckoView, Zen UI design, and a memory-safe Rust core (<code class="text-xs font-mono px-1.5 py-0.5 rounded bg-white/5">aether_core</code>) featuring built-in uBlock Origin and URL tracking removal.
+            <p class="text-zinc-300/90 text-sm leading-relaxed mb-6">
+              High-performance privacy browser uniting Mozilla GeckoView, Zen pill UI, full <code>.xpi</code> WebExtensions (uBlock Origin built in), and the Rust <code>aether_core</code> tracking shield.
             </p>
 
-            <!-- Tech Pills -->
-            <div class="flex flex-wrap gap-1.5 mb-6 font-mono text-[11px]">
-              <span class="px-3 py-1 rounded-full bg-white/5 text-slate-300 border border-white/5">Rust Core</span>
-              <span class="px-3 py-1 rounded-full bg-white/5 text-slate-300 border border-white/5">GeckoView</span>
-              <span class="px-3 py-1 rounded-full bg-white/5 text-slate-300 border border-white/5">Win & Linux Soon</span>
-              <span id="af-downloads-chip" class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-400/20 hidden">
-                0 Downloads
-              </span>
+            <!-- Mini Spec Grid -->
+            <div class="grid grid-cols-3 gap-2 mb-6 font-mono text-[11px]">
+              <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/5">
+                <span class="text-zinc-500 block">ANDROID</span>
+                <span class="text-emerald-400 font-semibold">Available</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/5">
+                <span class="text-zinc-500 block">DESKTOP</span>
+                <span class="text-amber-300 font-semibold">In Build</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/5">
+                <span class="text-zinc-500 block">DOWNLOADS</span>
+                <span id="card-af-downloads" class="text-white font-semibold">Live</span>
+              </div>
             </div>
           </div>
 
-          <!-- Action Buttons -->
-          <div class="grid grid-cols-12 gap-2.5 pt-4 border-t border-white/10">
-            <a id="af-download-btn" href="https://github.com/Adyan06BD/Aetherfox/releases/latest" target="_blank" class="col-span-6 m3-btn-filled py-2.5 px-3 text-xs font-bold inline-flex items-center justify-center gap-1.5">
+          <!-- Actions -->
+          <div class="grid grid-cols-12 gap-2.5 pt-5 border-t border-white/10">
+            <a id="card-af-apk" href="https://github.com/Adyan06BD/Aetherfox/releases/latest" target="_blank" class="col-span-6 btn-primary py-3 px-3 text-xs font-mono uppercase tracking-wider inline-flex items-center justify-center gap-1.5">
               <span class="material-symbols-rounded text-[16px]">download</span>
               Download APK
             </a>
-            <a href="https://github.com/Adyan06BD/Aetherfox" target="_blank" class="col-span-3 m3-btn-tonal py-2.5 px-2 text-xs font-semibold inline-flex items-center justify-center">
+            <a href="https://github.com/Adyan06BD/Aetherfox" target="_blank" class="col-span-3 btn-outline py-3 px-2 text-xs font-mono uppercase inline-flex items-center justify-center">
               GitHub
             </a>
-            <button onclick="openProjectModal('aetherfox')" class="col-span-3 m3-btn-tonal py-2.5 px-2 text-xs font-semibold inline-flex items-center justify-center">
+            <button onclick="openSpecModal('aetherfox')" class="col-span-3 btn-outline py-3 px-2 text-xs font-mono uppercase inline-flex items-center justify-center">
               Specs
             </button>
           </div>
         </article>
 
-        <!-- CARD 2: LIPIX INPUT ENGINE -->
-        <article id="lipix" class="m3-card p-6 sm:p-7 flex flex-col justify-between project-item" data-tags="dev rust linux windows" data-title="lipix input engine bengali">
+        <!-- SYSTEM 02: LIPIX ENGINE -->
+        <article class="gc-card p-6 sm:p-8 flex flex-col justify-between catalog-item" data-tags="desktop rust input" data-title="lipix phonetic bengali input engine rust">
           <div>
-            <div class="flex items-center justify-between gap-3 mb-5">
-              <div class="flex items-center gap-3.5 min-w-0">
-                <img
-                  src="lipix-icon.png"
-                  onerror="this.src='icon.png'"
-                  alt="Lipix Input Engine"
-                  class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl object-contain bg-black/30 p-1.5 ring-1 ring-white/10 shrink-0"
-                />
-                <div class="min-w-0">
-                  <h3 class="font-display text-xl sm:text-2xl font-bold text-white truncate">Lipix Input Engine</h3>
-                  <div class="flex items-center gap-2 mt-0.5">
-                    <span class="text-xs font-mono text-slate-400">GPL-3.0</span>
-                    <span class="text-slate-600">•</span>
-                    <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-300">
-                      <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
-                      In Development
-                    </span>
-                  </div>
-                </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded text-[10px] font-mono font-bold uppercase tracking-wider bg-amber-500/15 text-amber-300 border border-amber-400/25">
+                  Active R&D
+                </span>
+                <span class="px-2.5 py-1 rounded text-[10px] font-mono font-bold uppercase tracking-wider bg-white/5 text-zinc-300 border border-white/10">
+                  GPL-3.0
+                </span>
+              </div>
+              <span class="text-xs font-mono text-zinc-400">Rust Workspace</span>
+            </div>
+
+            <!-- Icon & Title -->
+            <div class="flex items-center gap-4 mb-5">
+              <img src="lipix-icon.png" onerror="this.src='icon.png'" alt="Lipix Input Engine" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl object-contain bg-black/40 p-1.5 ring-1 ring-white/15 shrink-0" />
+              <div>
+                <h3 class="font-display text-2xl font-bold text-white">Lipix Input Engine</h3>
+                <p class="text-xs font-mono text-zinc-400 mt-0.5">Avro Phonetic IME • Linux & Windows</p>
               </div>
             </div>
 
-            <p class="text-slate-300/85 text-sm leading-relaxed mb-5">
-              Zero-bloat, cross-platform phonetic Bengali input method written in Rust for Linux (Wayland & X11) and Windows with instant candidate lookup and clean Material UI.
+            <p class="text-zinc-300/90 text-sm leading-relaxed mb-6">
+              Zero-bloat, native Rust phonetic Bengali input method built for Wayland, X11, and Windows 10/11 with sub-millisecond candidate lookup and Material You UI.
             </p>
 
-            <!-- Tech Pills -->
-            <div class="flex flex-wrap gap-1.5 mb-6 font-mono text-[11px]">
-              <span class="px-3 py-1 rounded-full bg-white/5 text-slate-300 border border-white/5">Rust</span>
-              <span class="px-3 py-1 rounded-full bg-white/5 text-slate-300 border border-white/5">Linux / Windows</span>
-              <span class="px-3 py-1 rounded-full bg-white/5 text-slate-300 border border-white/5">Avro Phonetic</span>
+            <!-- Mini Spec Grid -->
+            <div class="grid grid-cols-3 gap-2 mb-6 font-mono text-[11px]">
+              <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/5">
+                <span class="text-zinc-500 block">LINUX</span>
+                <span class="text-white font-semibold">Wayland/X11</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/5">
+                <span class="text-zinc-500 block">WINDOWS</span>
+                <span class="text-white font-semibold">Win 10/11</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/5">
+                <span class="text-zinc-500 block">ENGINE</span>
+                <span class="text-white font-semibold">100% Rust</span>
+              </div>
             </div>
           </div>
 
-          <!-- Action Buttons -->
-          <div class="grid grid-cols-12 gap-2.5 pt-4 border-t border-white/10">
-            <a href="https://github.com/Adyan06BD/Lipix" target="_blank" class="col-span-7 m3-btn-filled py-2.5 px-3 text-xs font-bold inline-flex items-center justify-center gap-1.5">
+          <!-- Actions -->
+          <div class="grid grid-cols-12 gap-2.5 pt-5 border-t border-white/10">
+            <a href="https://github.com/Adyan06BD/Lipix" target="_blank" class="col-span-7 btn-primary py-3 px-3 text-xs font-mono uppercase tracking-wider inline-flex items-center justify-center gap-1.5">
               <span class="material-symbols-rounded text-[16px]">code</span>
-              View Repository
+              Source Code
             </a>
-            <button onclick="openProjectModal('lipix')" class="col-span-5 m3-btn-tonal py-2.5 px-3 text-xs font-semibold inline-flex items-center justify-center gap-1.5">
+            <button onclick="openSpecModal('lipix')" class="col-span-5 btn-outline py-3 px-3 text-xs font-mono uppercase tracking-wider inline-flex items-center justify-center gap-1.5">
               <span class="material-symbols-rounded text-[16px]">tune</span>
               Specs
             </button>
@@ -512,259 +571,327 @@
       </div>
     </section>
 
-    <!-- Engineering Standards Section -->
-    <section id="philosophy" class="zen-glass rounded-[30px] p-6 sm:p-9 reveal">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
-        <div>
-          <span class="text-[11px] font-mono uppercase tracking-wider" style="color: var(--md-primary);">Lab Architecture</span>
-          <h2 class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">Built for Speed & Privacy</h2>
+    <!-- CORE ARCHITECTURE SECTION (GenCherry "Codified, Tested, Combat-Proven" Style) -->
+    <section id="architecture" class="reveal">
+      <div class="gc-card p-6 sm:p-10">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5">
+            <span class="text-xs font-mono uppercase tracking-widest" style="color: var(--accent);">// SYSTEM CORE</span>
+            <h2 class="font-hero text-2xl sm:text-4xl font-extrabold uppercase text-white mt-2 mb-4 leading-tight">
+              Codified.<br />Tested.<br />Zero-Telemetry.
+            </h2>
+            <p class="text-zinc-400 text-sm leading-relaxed mb-6">
+              Every ForgeBD release is engineered around shared Rust modules (`aether_core` & `lipix-core`) so security, speed, and privacy rules execute natively at the system level.
+            </p>
+            <a href="https://github.com/Adyan06BD" target="_blank" class="btn-outline px-6 py-3 text-xs font-mono uppercase tracking-wider inline-flex items-center gap-2">
+              Audit Repositories <span class="material-symbols-rounded text-[16px]">north_east</span>
+            </a>
+          </div>
+
+          <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-white/[0.025] border border-white/10">
+              <span class="material-symbols-rounded mb-3 text-[26px]" style="color: var(--accent);">shield</span>
+              <h3 class="font-display font-bold text-white text-base">HTTPS & Shield Core</h3>
+              <p class="text-xs text-zinc-400 leading-relaxed mt-1.5">Automatic HTTPS upgrades, real-time tracker/ad network blocking, and tracking parameter stripping (`fbclid`, `gclid`, `utm_*`).</p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white/[0.025] border border-white/10">
+              <span class="material-symbols-rounded mb-3 text-[26px]" style="color: var(--accent);">extension</span>
+              <h3 class="font-display font-bold text-white text-base">Full .xpi Extensions</h3>
+              <p class="text-xs text-zinc-400 leading-relaxed mt-1.5">Pre-installed uBlock Origin with full `.xpi` sideloading support and Mozilla Accounts (FxA) cross-device sync.</p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white/[0.025] border border-white/10">
+              <span class="material-symbols-rounded mb-3 text-[26px]" style="color: var(--accent);">memory</span>
+              <h3 class="font-display font-bold text-white text-base">Native Rust Speed</h3>
+              <p class="text-xs text-zinc-400 leading-relaxed mt-1.5">Compiled binaries with minimal memory footprint across Android ARM64, Linux Flatpak/native, and Windows x64.</p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-white/[0.025] border border-white/10">
+              <span class="material-symbols-rounded mb-3 text-[26px]" style="color: var(--accent);">layers</span>
+              <h3 class="font-display font-bold text-white text-base">Zen + Material You UI</h3>
+              <p class="text-xs text-zinc-400 leading-relaxed mt-1.5">Immersive vertical & grid tab workspaces, dynamic Android 12+ palettes, and distraction-free pill toolbars.</p>
+            </div>
+          </div>
         </div>
-        <a href="https://github.com/Adyan06BD" target="_blank" class="text-xs font-semibold inline-flex items-center gap-1 hover:underline" style="color: var(--md-primary);">
-          Explore GitHub <span class="material-symbols-rounded text-[16px]">north_east</span>
-        </a>
+      </div>
+    </section>
+
+    <!-- EVOLUTION TIMELINE (Inspired by GenCherry's Milestone Roadmap) -->
+    <section id="roadmap" class="reveal">
+      <div class="mb-8">
+        <span class="text-xs font-mono uppercase tracking-widest" style="color: var(--accent);">// LAB EVOLUTION</span>
+        <h2 class="font-hero text-2xl sm:text-4xl font-extrabold uppercase text-white mt-1">Development Roadmap</h2>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="p-5 rounded-2xl bg-white/[0.025] border border-white/5 flex sm:block items-start gap-3.5 hover:border-white/15 transition">
-          <span class="material-symbols-rounded shrink-0 sm:mb-3 text-[24px]" style="color: var(--md-primary);">bolt</span>
-          <div>
-            <h3 class="font-display font-bold text-white text-base">Zero Bloat</h3>
-            <p class="text-xs text-slate-400 leading-relaxed mt-1">Native Rust & Gecko builds engineered for low RAM usage and instant startup.</p>
-          </div>
+      <div class="grid sm:grid-cols-3 gap-5">
+        <div class="gc-card p-6">
+          <div class="text-xs font-mono uppercase tracking-wider text-emerald-400 mb-2">Phase 01 • Live</div>
+          <h3 class="font-display text-lg font-bold text-white mb-2">Aetherfox Android v1.0</h3>
+          <p class="text-xs text-zinc-400 leading-relaxed">Published initial Android APK release with GeckoView, Zen UI, uBlock Origin, FxA sync, and Rust `aether_core`.</p>
         </div>
 
-        <div class="p-5 rounded-2xl bg-white/[0.025] border border-white/5 flex sm:block items-start gap-3.5 hover:border-white/15 transition">
-          <span class="material-symbols-rounded shrink-0 sm:mb-3 text-[24px]" style="color: var(--md-primary);">shield_lock</span>
-          <div>
-            <h3 class="font-display font-bold text-white text-base">Local-First Privacy</h3>
-            <p class="text-xs text-slate-400 leading-relaxed mt-1">Zero telemetry—your browsing sessions and keystrokes remain strictly on device.</p>
-          </div>
+        <div class="gc-card p-6">
+          <div class="text-xs font-mono uppercase tracking-wider text-amber-300 mb-2">Phase 02 • Active</div>
+          <h3 class="font-display text-lg font-bold text-white mb-2">Desktop CLI & Flatpak</h3>
+          <p class="text-xs text-zinc-400 leading-relaxed">Expanding `aetherfox_desktop` for Linux Flathub (`com.aetherfox.browser.yml`) and Windows `.exe` builds alongside Lipix IME.</p>
         </div>
 
-        <div class="p-5 rounded-2xl bg-white/[0.025] border border-white/5 flex sm:block items-start gap-3.5 hover:border-white/15 transition">
-          <span class="material-symbols-rounded shrink-0 sm:mb-3 text-[24px]" style="color: var(--md-primary);">palette</span>
-          <div>
-            <h3 class="font-display font-bold text-white text-base">Zen + Material You</h3>
-            <p class="text-xs text-slate-400 leading-relaxed mt-1">Floating pill toolbars and dynamic tonal surfaces built for phone and desktop.</p>
-          </div>
+        <div class="gc-card p-6">
+          <div class="text-xs font-mono uppercase tracking-wider text-sky-400 mb-2">Phase 03 • Next</div>
+          <h3 class="font-display text-lg font-bold text-white mb-2">Unified ForgeBD Suite</h3>
+          <p class="text-xs text-zinc-400 leading-relaxed">Full cross-device sync, automated CI/CD release binaries, and open-source developer SDKs from Dhaka.</p>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- Footer -->
-  <footer class="relative z-10 border-t border-white/10 py-6 px-5 text-center text-xs text-slate-500 mt-14">
-    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-      <p>© 2026 <strong class="text-slate-300">ForgeBD</strong> • Crafted in Dhaka, Bangladesh 🇧🇩</p>
-      <div class="flex items-center gap-5">
-        <a href="https://github.com/Adyan06BD/Aetherfox" target="_blank" class="hover:text-white transition">Aetherfox</a>
-        <a href="https://github.com/Adyan06BD/Lipix" target="_blank" class="hover:text-white transition">Lipix</a>
-        <a href="https://github.com/Adyan06BD" target="_blank" class="hover:text-white transition">GitHub</a>
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 bg-[#040507] py-10 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-400">
+      <div class="flex items-center gap-3">
+        <img src="icon.png" alt="ForgeBD" class="w-7 h-7 rounded-lg object-cover" />
+        <span>© 2026 <strong class="text-white">FORGEBD</strong> • DHAKA, BANGLADESH 🇧🇩</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="https://github.com/Adyan06BD/Aetherfox" target="_blank" class="hover:text-white transition">AETHERFOX</a>
+        <a href="https://github.com/Adyan06BD/Lipix" target="_blank" class="hover:text-white transition">LIPIX</a>
+        <a href="https://github.com/Adyan06BD" target="_blank" class="hover:text-white transition">GITHUB</a>
+        <button onclick="window.scrollTo({top:0, behavior:'smooth'})" class="hover:text-white transition">↑ TOP</button>
       </div>
     </div>
   </footer>
 
-  <!-- Mobile Thumb-Friendly Bottom Navigation Bar -->
-  <nav class="md:hidden fixed bottom-3.5 left-4 right-4 z-40 zen-glass rounded-full px-2 py-1.5 flex items-center justify-around">
-    <a href="#top" class="flex flex-col items-center justify-center py-1 px-3 text-slate-300 active:scale-90 transition">
-      <span class="material-symbols-rounded text-[20px]" style="color: var(--md-primary);">home</span>
-      <span class="text-[10px] font-semibold mt-0.5">Home</span>
-    </a>
-    <a href="#apps" class="flex flex-col items-center justify-center py-1 px-3 text-slate-300 active:scale-90 transition">
-      <span class="material-symbols-rounded text-[20px]">apps</span>
-      <span class="text-[10px] font-semibold mt-0.5">Releases</span>
-    </a>
-    <a href="#aetherfox" class="flex flex-col items-center justify-center py-1 px-3 text-slate-300 active:scale-90 transition">
-      <img src="aetherfox-icon.png" onerror="this.src='icon.png'" alt="Aetherfox" class="w-5 h-5 rounded-full object-cover" />
-      <span class="text-[10px] font-semibold mt-0.5">Aetherfox</span>
-    </a>
-    <a href="https://github.com/Adyan06BD" target="_blank" class="flex flex-col items-center justify-center py-1 px-3 text-slate-300 active:scale-90 transition">
-      <span class="material-symbols-rounded text-[20px]">terminal</span>
-      <span class="text-[10px] font-semibold mt-0.5">GitHub</span>
-    </a>
-  </nav>
-
-  <!-- Animated Responsive Bottom-Sheet / Desktop Modal -->
-  <div id="projectModal" class="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm">
-    <div id="modalSheet" class="zen-glass rounded-t-[32px] sm:rounded-[32px] max-w-lg w-full p-6 sm:p-7 shadow-2xl border-b-0 sm:border-b max-h-[88vh] overflow-y-auto">
+  <!-- SPECS MODAL / MOBILE BOTTOM SHEET -->
+  <div id="specModal" class="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-md">
+    <div id="specPanel" class="w-full max-w-lg bg-[#0c0f16] border border-white/15 rounded-t-[28px] sm:rounded-[28px] p-6 sm:p-8 shadow-2xl max-h-[88vh] overflow-y-auto">
       <div class="w-10 h-1 rounded-full bg-white/20 mx-auto mb-5 sm:hidden"></div>
 
-      <div class="flex justify-between items-start gap-3 mb-4">
-        <div class="flex items-center gap-3.5 min-w-0">
-          <img id="modalIcon" src="aetherfox-icon.png" onerror="this.src='icon.png'" alt="Icon" class="w-12 h-12 rounded-2xl object-cover ring-1 ring-white/15 shrink-0" />
-          <div class="min-w-0">
-            <span id="modalBadge" class="text-[11px] font-mono uppercase tracking-wider block truncate" style="color: var(--md-primary);">Specs</span>
-            <h3 id="modalTitle" class="font-display text-lg sm:text-xl font-bold text-white truncate">Project Title</h3>
+      <div class="flex items-start justify-between gap-3 mb-5">
+        <div class="flex items-center gap-3.5">
+          <img id="modalIcon" src="aetherfox-icon.png" onerror="this.src='icon.png'" alt="Icon" class="w-12 h-12 rounded-2xl object-cover ring-1 ring-white/15" />
+          <div>
+            <span id="modalTag" class="text-[11px] font-mono uppercase tracking-widest block" style="color: var(--accent);">SYSTEM SPECS</span>
+            <h3 id="modalTitle" class="font-display text-xl font-bold text-white">Aetherfox Browser</h3>
           </div>
         </div>
-        <button onclick="closeProjectModal()" aria-label="Close modal" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white shrink-0 transition">
+        <button onclick="closeSpecModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
           <span class="material-symbols-rounded text-[18px]">close</span>
         </button>
       </div>
 
-      <p id="modalDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-5"></p>
+      <p id="modalDesc" class="text-xs sm:text-sm text-zinc-300 leading-relaxed mb-5"></p>
 
-      <!-- Milestone Progress -->
       <div class="mb-5">
-        <div class="flex justify-between text-xs mb-1.5">
-          <span class="text-slate-400">Development Milestone</span>
-          <span id="modalProgressText" class="font-mono font-semibold text-white">75%</span>
+        <div class="flex justify-between text-xs font-mono mb-1.5">
+          <span class="text-zinc-400">BUILD COMPLETION</span>
+          <span id="modalPercentText" class="text-white font-bold">75%</span>
         </div>
         <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
-          <div id="modalProgressBar" class="h-full rounded-full transition-all duration-700 ease-out" style="width: 0%; background-color: var(--md-primary);"></div>
+          <div id="modalBar" class="h-full rounded-full transition-all duration-700" style="width: 0%; background-color: var(--accent);"></div>
         </div>
       </div>
 
-      <ul id="modalFeatures" class="space-y-2.5 text-xs text-slate-300 mb-6"></ul>
+      <ul id="modalList" class="space-y-2.5 text-xs text-zinc-300 mb-6 font-mono"></ul>
 
       <div class="grid grid-cols-2 gap-3">
-        <button onclick="closeProjectModal()" class="py-3 rounded-full bg-white/10 hover:bg-white/15 text-xs font-semibold text-white transition">Close</button>
-        <a id="modalLink" href="https://github.com/Adyan06BD/Aetherfox" target="_blank" class="m3-btn-filled py-3 text-xs font-bold inline-flex items-center justify-center gap-1.5">
+        <button onclick="closeSpecModal()" class="btn-outline py-3 text-xs font-mono uppercase">Close</button>
+        <a id="modalRepo" href="https://github.com/Adyan06BD/Aetherfox" target="_blank" class="btn-primary py-3 text-xs font-mono uppercase inline-flex items-center justify-center gap-1.5">
           Open GitHub <span class="material-symbols-rounded text-[16px]">open_in_new</span>
         </a>
       </div>
     </div>
   </div>
 
-  <!-- Toast Snackbar -->
-  <div id="toast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full zen-glass text-xs font-medium text-white flex items-center gap-2 opacity-0 translate-y-2 pointer-events-none transition-all duration-300 whitespace-nowrap">
-    <span class="material-symbols-rounded text-emerald-400 text-[17px]">check_circle</span>
-    <span>ForgeBD link copied!</span>
-  </div>
-
   <script>
-    // 1. Dynamic Theme Switcher
-    function setTheme(themeName) {
-      document.documentElement.setAttribute('data-theme', themeName);
-      localStorage.setItem('forgebd-theme', themeName);
+    // 1. Theme Switcher
+    function setTheme(name) {
+      document.documentElement.setAttribute('data-theme', name);
+      localStorage.setItem('forgebd-gc-theme', name);
     }
-    const savedTheme = localStorage.getItem('forgebd-theme');
+    const savedTheme = localStorage.getItem('forgebd-gc-theme');
     if (savedTheme) setTheme(savedTheme);
 
-    // 2. Desktop Card Cursor Spotlight
-    document.querySelectorAll('.m3-card').forEach(card => {
+    // 2. Mobile Menu Toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      const icon = document.getElementById('menuIcon');
+      const isHidden = menu.classList.contains('hidden');
+      menu.classList.toggle('hidden');
+      icon.textContent = isHidden ? 'close' : 'menu';
+    }
+
+    // 3. Card Mouse Spotlight
+    document.querySelectorAll('.gc-card').forEach(card => {
       card.addEventListener('mousemove', e => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        card.style.setProperty('--my', `${e.clientY - r.top}px`);
       });
     });
 
-    // 3. Smooth Scroll Reveal Observer
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
+    // 4. Scroll Reveal
+    const revealObs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
     }, { threshold: 0.1 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
 
-    // 4. Filter & Live Search
-    let activeTag = 'all';
-    function setFilter(tag, btn) {
-      activeTag = tag;
-      document.querySelectorAll('.m3-chip').forEach(c => c.classList.remove('active'));
+    // 5. Catalog Filter & Search
+    let currentTab = 'all';
+    function setTab(tab, btn) {
+      currentTab = tab;
+      document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
       btn.classList.add('active');
-      filterProjects();
+      filterCatalog();
     }
 
-    function filterProjects() {
-      const query = document.getElementById('projectSearch').value.toLowerCase();
-      document.querySelectorAll('.project-item').forEach(card => {
-        const tags = card.getAttribute('data-tags') || '';
-        const title = card.getAttribute('data-title') || '';
-        const text = card.innerText.toLowerCase();
-        const matchesTag = activeTag === 'all' || tags.includes(activeTag);
-        const matchesSearch = title.includes(query) || text.includes(query);
-        card.style.display = (matchesTag && matchesSearch) ? 'flex' : 'none';
+    function filterCatalog() {
+      const q = document.getElementById('catalogSearch').value.toLowerCase();
+      document.querySelectorAll('.catalog-item').forEach(item => {
+        const tags = item.getAttribute('data-tags') || '';
+        const title = item.getAttribute('data-title') || '';
+        const text = item.innerText.toLowerCase();
+        const matchTab = currentTab === 'all' || tags.includes(currentTab);
+        const matchSearch = title.includes(q) || text.includes(q);
+        item.style.display = (matchTab && matchSearch) ? 'flex' : 'none';
       });
     }
 
-    // 5. Modal Details
-    const projectDetails = {
+    // 6. Specs Modal Data
+    const specsData = {
       aetherfox: {
         icon: 'aetherfox-icon.png',
-        badge: 'RUST • GECKOVIEW • ZEN UI',
+        tag: 'GECKOVIEW • ZEN UI • RUST CORE',
         title: 'Aetherfox Browser',
-        desc: 'Built at the intersection of Mozilla GeckoView, Zen Browser UI design, and a memory-safe Rust core (aether_core) for HTTPS enforcement, tracker blocking, and URL sanitization.',
-        progress: '75% — Android Live • Desktop Next',
+        desc: 'Cross-platform privacy browser built with Mozilla GeckoView, Zen Browser pill UI, and the memory-safe Rust aether_core engine.',
         percent: '75%',
-        link: 'https://github.com/Adyan06BD/Aetherfox',
-        features: [
-          '✓ Android App (com.aetherfox.browser) with GeckoView & .xpi extensions (uBlock Origin pre-installed)',
-          '✓ Zen UI vertical/grid tabs, Material You theming, Mozilla FxA Sync & Aether Magic Hub',
-          '✓ Rust aether_core: enforce_https, is_tracker_or_ad & sanitize_url stripping',
-          '⏳ Linux Flatpak & Windows .exe CLI/Shell (aetherfox_desktop) in active build'
+        repo: 'https://github.com/Adyan06BD/Aetherfox',
+        items: [
+          '[+] Android App (com.aetherfox.browser) Live on GitHub Releases',
+          '[+] Pre-installed uBlock Origin + full .xpi extension sideloading',
+          '[+] Rust aether_core: HTTPS enforcement & URL tracking stripper',
+          '[~] Linux Flatpak & Windows .exe desktop shell in active build'
         ]
       },
       lipix: {
         icon: 'lipix-icon.png',
-        badge: 'RUST • LINUX & WINDOWS',
+        tag: 'RUST • WAYLAND / X11 / WINDOWS',
         title: 'Lipix Input Engine',
-        desc: 'Fast, low-memory Bengali phonetic typing across modern Wayland/X11 Linux desktops and Windows without bloated background services.',
-        progress: '40% — Core Engine & Dictionary',
-        percent: '40%',
-        link: 'https://github.com/Adyan06BD/Lipix',
-        features: [
-          '✓ Modular Rust workspace with core, dictionary & platform IME crates',
-          '✓ Avro-style phonetic Bengali transliteration engine',
-          '✓ Native system tray & shortcut switching',
-          '✓ Free & Open Source under GNU GPLv3'
+        desc: 'High-speed, zero-telemetry Avro-style phonetic Bengali input method written in Rust for Linux and Windows.',
+        percent: '45%',
+        repo: 'https://github.com/Adyan06BD/Lipix',
+        items: [
+          '[+] Modular Rust workspace with phonetic transliteration core',
+          '[+] Native Wayland & X11 Linux compatibility',
+          '[+] Clean Material You floating candidate window',
+          '[+] Free & Open Source under GNU GPL-3.0'
         ]
       }
     };
 
-    function openProjectModal(id) {
-      const data = projectDetails[id];
-      if (!data) return;
-      document.getElementById('modalIcon').src = data.icon;
-      document.getElementById('modalBadge').innerText = data.badge;
-      document.getElementById('modalTitle').innerText = data.title;
-      document.getElementById('modalDesc').innerText = data.desc;
-      document.getElementById('modalProgressText').innerText = data.progress;
-      document.getElementById('modalLink').href = data.link;
-      document.getElementById('modalFeatures').innerHTML = data.features.map(f => `<li class="flex items-start gap-2">${f}</li>`).join('');
+    function openSpecModal(key) {
+      const d = specsData[key];
+      if (!d) return;
+      document.getElementById('modalIcon').src = d.icon;
+      document.getElementById('modalTag').textContent = d.tag;
+      document.getElementById('modalTitle').textContent = d.title;
+      document.getElementById('modalDesc').textContent = d.desc;
+      document.getElementById('modalPercentText').textContent = d.percent;
+      document.getElementById('modalRepo').href = d.repo;
+      document.getElementById('modalList').innerHTML = d.items.map(i => `<li class="p-2.5 rounded-lg bg-white/[0.03] border border-white/5">${i}</li>`).join('');
       
-      const bar = document.getElementById('modalProgressBar');
+      const bar = document.getElementById('modalBar');
       bar.style.width = '0%';
-      document.getElementById('projectModal').classList.add('open');
-      requestAnimationFrame(() => {
-        setTimeout(() => { bar.style.width = data.percent; }, 80);
+      document.getElementById('specModal').classList.add('open');
+      requestAnimationFrame(() => setTimeout(() => { bar.style.width = d.percent; }, 60));
+    }
+
+    function closeSpecModal() {
+      document.getElementById('specModal').classList.remove('open');
+    }
+    document.getElementById('specModal').addEventListener('click', e => {
+      if (e.target.id === 'specModal') closeSpecModal();
+    });
+
+    // 7. Interactive 3D Wireframe Sphere in Hero (Lightweight Canvas inspired by GenCherry's 3D Hero)
+    const canvas = document.getElementById('heroCanvas');
+    const ctx = canvas.getContext('2d');
+    let width, height, angle = 0;
+
+    function resizeCanvas() {
+      width = canvas.width = canvas.offsetWidth;
+      height = canvas.height = canvas.offsetHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const dots = [];
+    const numDots = 90;
+    for (let i = 0; i < numDots; i++) {
+      const phi = Math.acos(-1 + (2 * i) / numDots);
+      const theta = Math.sqrt(numDots * Math.PI) * phi;
+      dots.push({
+        x: Math.cos(theta) * Math.sin(phi),
+        y: Math.sin(theta) * Math.sin(phi),
+        z: Math.cos(phi)
       });
     }
 
-    function closeProjectModal() {
-      document.getElementById('projectModal').classList.remove('open');
+    function renderSphere() {
+      ctx.clearRect(0, 0, width, height);
+      const radius = Math.min(width, height) * 0.36;
+      const cx = width * 0.72;
+      const cy = height * 0.5;
+      angle += 0.0035;
+
+      const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#38bdf8';
+
+      dots.forEach((p, idx) => {
+        const x1 = p.x * Math.cos(angle) - p.z * Math.sin(angle);
+        const z1 = p.z * Math.cos(angle) + p.x * Math.sin(angle);
+        const scale = 300 / (300 + z1 * radius);
+        const sx = cx + x1 * radius * scale;
+        const sy = cy + p.y * radius * scale;
+
+        ctx.beginPath();
+        ctx.arc(sx, sy, 1.8 * scale, 0, Math.PI * 2);
+        ctx.fillStyle = accent;
+        ctx.globalAlpha = Math.max(0.15, (1 - z1) * 0.45);
+        ctx.fill();
+
+        if (idx % 3 === 0) {
+          const next = dots[(idx + 7) % numDots];
+          const nx1 = next.x * Math.cos(angle) - next.z * Math.sin(angle);
+          const nz1 = next.z * Math.cos(angle) + next.x * Math.sin(angle);
+          const nscale = 300 / (300 + nz1 * radius);
+          ctx.beginPath();
+          ctx.moveTo(sx, sy);
+          ctx.lineTo(cx + nx1 * radius * nscale, cy + next.y * radius * nscale);
+          ctx.strokeStyle = accent;
+          ctx.lineWidth = 0.6;
+          ctx.globalAlpha = 0.14;
+          ctx.stroke();
+        }
+      });
+      requestAnimationFrame(renderSphere);
     }
+    renderSphere();
 
-    document.getElementById('projectModal').addEventListener('click', (e) => {
-      if (e.target.id === 'projectModal') closeProjectModal();
-    });
-
-    // 6. Share Toast
-    function shareSite() {
-      navigator.clipboard.writeText(window.location.href);
-      const toast = document.getElementById('toast');
-      toast.classList.remove('opacity-0', 'translate-y-2');
-      setTimeout(() => toast.classList.add('opacity-0', 'translate-y-2'), 2500);
-    }
-
-    // 7. Auto-Sync GitHub Release & Download Counter
+    // 8. Auto-Sync GitHub Release & APK Download Count
     fetch('https://api.github.com/repos/Adyan06BD/Aetherfox/releases/latest')
       .then(res => res.json())
       .then(data => {
         if (data.tag_name) {
-          document.getElementById('af-version-badge').textContent = data.tag_name;
+          document.getElementById('hero-version').textContent = data.tag_name;
+          document.getElementById('card-af-version').textContent = data.tag_name;
         }
         if (data.assets && data.assets.length > 0) {
-          const apkAsset = data.assets.find(a => a.name.endsWith('.apk')) || data.assets[0];
-          document.getElementById('af-download-btn').href = apkAsset.browser_download_url;
-          if (typeof apkAsset.download_count === 'number') {
-            const dlChip = document.getElementById('af-downloads-chip');
-            dlChip.textContent = `${apkAsset.download_count} Downloads`;
-            dlChip.classList.remove('hidden');
+          const apk = data.assets.find(a => a.name.endsWith('.apk')) || data.assets[0];
+          document.getElementById('hero-apk-btn').href = apk.browser_download_url;
+          document.getElementById('card-af-apk').href = apk.browser_download_url;
+          if (typeof apk.download_count === 'number') {
+            document.getElementById('card-af-downloads').textContent = `${apk.download_count} APK`;
           }
         }
       })
