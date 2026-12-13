@@ -80,31 +80,34 @@
 
     html {
       scroll-behavior: smooth;
+      background-color: var(--bg) !important;
+      color-scheme: dark;
     }
 
     body {
-      background-color: var(--bg);
+      background-color: var(--bg) !important;
       color: #f1f5f9;
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
       overflow-x: hidden;
       margin: 0;
     }
 
-    /* Static GPU-friendly radial gradient (Zero repaint cost on mobile scroll) */
+    /* Fixed dark background with GPU-friendly radial glow */
     .hero-glow {
       background:
         radial-gradient(65% 50% at 50% 0%, var(--primary-tint), transparent 75%),
-        radial-gradient(40% 35% at 85% 20%, rgba(251, 146, 60, 0.07), transparent 70%);
+        radial-gradient(40% 35% at 85% 20%, rgba(251, 146, 60, 0.07), transparent 70%),
+        var(--bg) !important;
     }
 
-    /* Lightweight Solid-Alpha Header (No heavy mobile backdrop-filter lag) */
+    /* Lightweight Solid-Alpha Header */
     .top-bar {
       background-color: rgba(7, 9, 14, 0.94);
       border-bottom: 1px solid var(--border);
     }
     @media (min-width: 768px) {
       .top-bar {
-        background-color: rgba(7, 9, 14, 0.8);
+        background-color: rgba(7, 9, 14, 0.82);
         backdrop-filter: blur(14px);
         -webkit-backdrop-filter: blur(14px);
       }
@@ -249,10 +252,9 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between hero-glow selection:bg-sky-400/25">
 
-  <!-- Clean, Well-Proportioned Sticky Header -->
+  <!-- Sticky Header -->
   <header class="sticky top-0 z-40 top-bar">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <!-- Brand Identity -->
       <a href="#top" class="flex items-center gap-2.5 shrink-0">
         <img src="icon.png" alt="ForgeBD" class="w-9 h-9 rounded-xl object-cover ring-1 ring-white/15" />
         <div class="leading-tight">
@@ -263,7 +265,6 @@
         </div>
       </a>
 
-      <!-- Desktop Navigation -->
       <nav class="hidden md:flex items-center gap-6 text-xs font-semibold text-zinc-300">
         <a href="#releases" class="hover:text-white transition">Releases</a>
         <a href="#inspector" class="hover:text-white transition">Rust Core</a>
@@ -271,7 +272,6 @@
         <a href="https://github.com/ForgeBD/ForgeBD.github.io" target="_blank" class="hover:text-white transition">Portal Repo</a>
       </nav>
 
-      <!-- Theme Switcher & Primary CTA -->
       <div class="flex items-center gap-2">
         <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10" role="group" aria-label="Color Theme">
           <button onclick="setTheme('aether')" aria-label="Aether Blue" class="w-4 h-4 rounded-full bg-[#38bdf8] active:scale-125 transition"></button>
@@ -290,12 +290,11 @@
   <!-- MAIN CONTENT -->
   <main id="top" class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-20 sm:pt-14 sm:pb-24 w-full space-y-16 sm:space-y-24">
 
-    <!-- UNIQUE BENTO HERO SECTION -->
+    <!-- BENTO HERO SECTION -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
 
       <!-- Left Main Hero Card -->
       <div class="lg:col-span-7 bento-card p-6 sm:p-9 flex flex-col justify-between relative overflow-hidden">
-        <!-- Lightweight GPU-Animated SVG Schematic Watermark -->
         <svg class="absolute -right-16 -bottom-16 w-64 h-64 sm:w-80 sm:h-80 opacity-[0.09] pointer-events-none" viewBox="0 0 200 200" fill="none">
           <circle cx="100" cy="100" r="88" stroke="currentColor" stroke-width="1" stroke-dasharray="6 6" class="orbit-cw" />
           <circle cx="100" cy="100" r="62" stroke="currentColor" stroke-width="1.5" stroke-dasharray="14 8" class="orbit-ccw" />
@@ -588,7 +587,7 @@
 
   </main>
 
-  <!-- CLEAN FOOTER -->
+  <!-- FOOTER -->
   <footer class="border-t border-white/10 py-8 px-4 sm:px-6 text-xs text-zinc-400">
     <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-2.5">
