@@ -2,788 +2,356 @@
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>ForgeBD — Independent Software Lab in Dhaka</title>
-  <meta name="description" content="ForgeBD builds Aetherfox Browser for Android and Lipix phonetic Bengali input tools in Dhaka, Bangladesh." />
-  <meta property="og:title" content="ForgeBD — Independent Software Lab in Dhaka" />
-  <meta property="og:description" content="Aetherfox Browser (Android Beta) and Lipix Bengali phonetic engine built in Dhaka, Bangladesh." />
-  <meta property="og:url" content="https://forgebd.github.io" />
-  <meta property="og:image" content="https://forgebd.github.io/icon.png" />
-  <link rel="canonical" href="https://forgebd.github.io" />
-  <link rel="icon" type="image/png" href="icon.png" />
-
-  <!-- Fonts: Outfit + Plus Jakarta Sans + Noto Sans Bengali + JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <!-- Material Symbols Rounded -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0" />
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', '"Noto Sans Bengali"', 'system-ui', 'sans-serif'],
-            display: ['"Outfit"', '"Noto Sans Bengali"', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          }
-        }
-      }
-    }
-  </script>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ForgeBD | Software Lab — Dhaka, Bangladesh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
-    :root, [data-theme="aether"] {
-      --bg: #07090e;
-      --surface: #0d111a;
-      --surface-2: #131926;
-      --primary: #38bdf8;
-      --on-primary: #031e30;
-      --primary-tint: rgba(56, 189, 248, 0.12);
-      --border: rgba(255, 255, 255, 0.1);
-      --border-hover: rgba(56, 189, 248, 0.45);
+    :root {
+      --bg: #0c0f14;
+      --surface: #141922;
+      --surface-high: #1c2330;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #eef2f8;
+      --muted: #98a4b8;
+      --primary: #7cc4fa;
+      --primary-container: rgba(124, 196, 250, 0.14);
+      --accent-green: #22c55e;
+      --accent-red: #ef4444;
+      --pill: 9999px;
+      --radius: 24px;
     }
 
-    [data-theme="bengal"] {
-      --bg: #050a08;
-      --surface: #0b1511;
-      --surface-2: #10201a;
-      --primary: #34d399;
-      --on-primary: #022417;
-      --primary-tint: rgba(52, 211, 153, 0.12);
-      --border: rgba(52, 211, 153, 0.14);
-      --border-hover: rgba(52, 211, 153, 0.45);
-    }
-
-    [data-theme="amethyst"] {
-      --bg: #08070e;
-      --surface: #110e1d;
-      --surface-2: #181429;
-      --primary: #c084fc;
-      --on-primary: #270b47;
-      --primary-tint: rgba(192, 132, 252, 0.13);
-      --border: rgba(192, 132, 252, 0.14);
-      --border-hover: rgba(192, 132, 252, 0.45);
-    }
-
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
-    html {
-      scroll-behavior: smooth;
-      background-color: var(--bg) !important;
-      color-scheme: dark;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background-color: var(--bg) !important;
-      color: #f1f5f9;
-      font-family: 'Plus Jakarta Sans', 'Noto Sans Bengali', system-ui, sans-serif;
-      overflow-x: hidden;
-      margin: 0;
+      font-family: 'Inter', system-ui, sans-serif;
+      background: radial-gradient(circle at 15% 10%, rgba(124, 196, 250, 0.08), transparent 40%),
+                  radial-gradient(circle at 85% 20%, rgba(34, 197, 94, 0.06), transparent 35%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
     }
+    a { color: inherit; text-decoration: none; }
 
-    .hero-glow {
-      background:
-        radial-gradient(65% 50% at 50% 0%, var(--primary-tint), transparent 75%),
-        var(--bg) !important;
-    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
-    .top-bar {
-      background-color: rgba(7, 9, 14, 0.95);
-      border-bottom: 1px solid var(--border);
+    /* Top Nav */
+    header {
+      position: sticky; top: 14px; z-index: 50;
+      max-width: 1120px; margin: 14px auto 0; padding: 0 20px;
     }
-    @media (min-width: 768px) {
-      .top-bar {
-        background-color: rgba(7, 9, 14, 0.85);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
-      }
-    }
-
-    .bento-card {
-      background-color: var(--surface);
+    .nav-pill {
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(20, 25, 34, 0.82);
+      backdrop-filter: blur(16px);
       border: 1px solid var(--border);
-      border-radius: 24px;
-      transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+      border-radius: var(--pill);
+      padding: 10px 20px;
     }
-    @media (hover: hover) and (pointer: fine) {
-      .bento-card:hover {
-        transform: translateY(-2px);
-        background-color: var(--surface-2);
-        border-color: var(--border-hover);
-      }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; }
+    .brand-dot {
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--accent-green);
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.35);
     }
-
+    .nav-links { display: flex; align-items: center; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 18px; border-radius: var(--pill);
+      font-size: 0.875rem; font-weight: 600; cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-high); color: var(--text);
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: rgba(124, 196, 250, 0.45); }
     .btn-primary {
-      background-color: var(--primary);
-      color: var(--on-primary);
-      border-radius: 9999px;
-      font-weight: 700;
-      min-height: 44px;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      background: var(--primary); color: #07131f; border-color: transparent;
     }
-    .btn-primary:active { transform: scale(0.97); }
+    .btn-primary:hover { background: #9bd3fc; }
 
-    .btn-secondary {
-      background-color: var(--surface-2);
-      color: #f1f5f9;
-      border: 1px solid var(--border);
-      border-radius: 9999px;
-      font-weight: 600;
-      min-height: 44px;
-      transition: transform 0.15s ease, border-color 0.2s ease;
+    /* Hero */
+    .hero { padding: 64px 0 44px; text-align: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: var(--pill);
+      background: var(--surface); border: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--muted);
+      margin-bottom: 20px;
     }
-    .btn-secondary:active { transform: scale(0.97); }
+    h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.3rem);
+      font-weight: 700; letter-spacing: -0.03em; line-height: 1.15;
+      max-width: 780px; margin: 0 auto 16px;
+    }
+    .hero p {
+      color: var(--muted); max-width: 640px; margin: 0 auto 28px; font-size: 1.05rem;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 
-    .core-tab {
-      border-bottom: 2px solid transparent;
-      color: #cbd5e1;
-      transition: color 0.2s ease, border-color 0.2s ease;
+    /* Controls & Filter Bar */
+    .controls {
+      display: flex; flex-wrap: wrap; gap: 12px;
+      align-items: center; justify-content: space-between;
+      margin: 24px 0 24px;
     }
-    .core-tab.active {
-      color: var(--primary);
-      border-bottom-color: var(--primary);
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      padding: 8px 16px; border-radius: var(--pill);
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--muted); font-size: 0.85rem; font-weight: 500; cursor: pointer;
     }
+    .chip.active {
+      background: var(--primary-container); color: var(--primary);
+      border-color: rgba(124, 196, 250, 0.4);
+    }
+    .search-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--pill); padding: 9px 16px;
+      color: var(--text); font-size: 0.875rem; min-width: 240px; outline: none;
+    }
+    .search-box:focus { border-color: var(--primary); }
 
-    /* Native Details/Summary FAQ Styling */
-    details summary::-webkit-details-marker { display: none; }
-    details[open] summary .faq-chevron { transform: rotate(180deg); }
-    .faq-chevron { transition: transform 0.22s ease; }
-
-    /* Toast Notification */
-    #toast {
-      transform: translate3d(-50%, 100px, 0);
-      opacity: 0;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    /* Project Grid */
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px; margin-bottom: 64px;
     }
-    #toast.show {
-      transform: translate3d(-50%, 0, 0);
-      opacity: 1;
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
+    .card:hover { border-color: rgba(124, 196, 250, 0.35); transform: translateY(-2px); }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .badge {
+      padding: 4px 12px; border-radius: var(--pill);
+      font-size: 0.75rem; font-weight: 600;
+      background: rgba(34, 197, 94, 0.14); color: #4ade80;
+    }
+    .badge.dev { background: rgba(250, 204, 21, 0.14); color: #fde047; }
+    .card h2 { font-size: 1.35rem; margin: 12px 0 8px; }
+    .card p { color: var(--muted); font-size: 0.94rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .tag {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;
+      padding: 4px 10px; border-radius: 8px;
+      background: var(--surface-high); color: var(--muted);
+    }
+    .card-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
-    .material-symbols-rounded {
-      font-size: 20px;
-      line-height: 1;
-      vertical-align: middle;
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(6, 9, 13, 0.78);
+      backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center;
+      padding: 20px; z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 28px; max-width: 560px; width: 100%; padding: 28px;
+    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .spec-table { width: 100%; border-collapse: collapse; margin: 14px 0 20px; font-size: 0.85rem; }
+    .spec-table th, .spec-table td {
+      text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border);
+    }
+    .spec-table th { color: var(--muted); font-weight: 600; }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0 40px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      color: var(--muted); font-size: 0.85rem;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between hero-glow selection:bg-sky-400/25">
-
-  <!-- STICKY HEADER -->
-  <header class="sticky top-0 z-40 top-bar">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <a href="#top" class="flex items-center gap-2.5 shrink-0">
-        <img src="icon.png" alt="ForgeBD Lab Logo" class="w-9 h-9 rounded-xl object-cover ring-1 ring-white/15" />
-        <div class="leading-tight">
-          <span class="font-display font-extrabold text-lg tracking-tight text-white block">
-            FORGE<span style="color: var(--primary);">BD</span>
-          </span>
-          <span class="text-[10px] font-mono text-zinc-300 tracking-widest uppercase block">Dhaka, BD</span>
-        </div>
+<body>
+  <header>
+    <nav class="nav-pill">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        <span>ForgeBD</span>
       </a>
-
-      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-5 text-xs font-semibold text-zinc-200">
-        <a href="#releases" class="hover:text-white transition" data-en="Releases" data-bn="রিলিজ">Releases</a>
-        <a href="#proof" class="hover:text-white transition" data-en="Screenshots" data-bn="স্ক্রিনশট">Screenshots</a>
-        <a href="#privacy" class="hover:text-white transition" data-en="Privacy" data-bn="প্রাইভেসি">Privacy</a>
-        <a href="#faq" class="hover:text-white transition" data-en="FAQ" data-bn="প্রশ্নোত্তর">FAQ</a>
-        <a href="#comments" class="hover:text-white transition" data-en="Comments" data-bn="মতামত">Comments</a>
-      </nav>
-
-      <div class="flex items-center gap-2">
-        <!-- EN / বাংলা Language Toggle -->
-        <button id="langToggle" onclick="toggleLang()" aria-label="Switch Language" class="px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/15 text-xs font-semibold text-white hover:border-white/30 transition">
-          বাংলা
-        </button>
-
-        <!-- Theme Dots -->
-        <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10" role="group" aria-label="Color Theme">
-          <button onclick="setTheme('aether')" aria-label="Aether Blue Theme" class="w-4 h-4 rounded-full bg-[#38bdf8]"></button>
-          <button onclick="setTheme('bengal')" aria-label="Bengal Emerald Theme" class="w-4 h-4 rounded-full bg-[#34d399]"></button>
-          <button onclick="setTheme('amethyst')" aria-label="Amethyst Purple Theme" class="w-4 h-4 rounded-full bg-[#c084fc]"></button>
-        </div>
+      <div class="nav-links">
+        <a href="#releases" class="btn">Releases</a>
+        <a href="https://github.com/Adyan06BD" target="_blank" rel="noopener noreferrer" class="btn">
+          GitHub (@Adyan06BD)
+        </a>
       </div>
-    </div>
+    </nav>
   </header>
 
-  <!-- MAIN CONTENT -->
-  <main id="top" class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-20 sm:pt-14 sm:pb-24 w-full space-y-16 sm:space-y-20">
-
-    <!-- 1. HERO SECTION -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-
-      <!-- Left Main Hero Card -->
-      <div class="lg:col-span-7 bento-card p-6 sm:p-9 flex flex-col justify-between">
-        <div>
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.05] border border-white/10 text-[11px] font-mono text-zinc-200 mb-5">
-            <span class="w-2 h-2 rounded-full" style="background-color: var(--primary);"></span>
-            <span data-en="BUILT IN DHAKA 🇧🇩 • INDEPENDENT SOFTWARE LAB" data-bn="ঢাকায় তৈরি 🇧🇩 • স্বাধীন সফটওয়্যার ল্যাব">BUILT IN DHAKA 🇧🇩 • INDEPENDENT SOFTWARE LAB</span>
-          </div>
-
-          <h1 class="font-display font-extrabold tracking-tight text-white leading-[1.12] mb-4" style="font-size: clamp(1.9rem, 4.2vw, 3.1rem);"
-              data-en="Lightweight Browsers &amp; Bangla Tools."
-              data-bn="হালকা ব্রাউজার ও বাংলা ফোনেটিক টুলস।">
-            Lightweight Browsers &amp; Bangla Tools.
-          </h1>
-
-          <p class="text-zinc-200 text-sm sm:text-base leading-relaxed max-w-xl mb-7"
-             data-en="We build Aetherfox, a GeckoView-based Android browser with a clean pill UI and Rust URL sanitizer, alongside Lipix, an offline Bengali phonetic keyboard for Linux and Windows."
-             data-bn="আমরা তৈরি করছি Aetherfox—GeckoView ইঞ্জিন ও Rust কোরে নির্মিত একটি হালকা অ্যান্ড্রয়েড ব্রাউজার, এবং Lipix—লিনাক্স ও উইন্ডোজের জন্য অফলাইন বাংলা ফোনেটিক কিবোর্ড।">
-            We build Aetherfox, a GeckoView-based Android browser with a clean pill UI and Rust URL sanitizer, alongside Lipix, an offline Bengali phonetic keyboard for Linux and Windows.
-          </p>
-        </div>
-
-        <div class="flex flex-col sm:flex-row gap-3">
-          <a href="#releases" class="btn-primary px-6 py-3 text-sm inline-flex items-center justify-center gap-2">
-            <span class="material-symbols-rounded text-[19px]">download</span>
-            <span data-en="Download Beta APK" data-bn="বেটা APK ডাউনলোড">Download Beta APK</span>
-          </a>
-          <a href="#comments" class="btn-secondary px-6 py-3 text-sm inline-flex items-center justify-center gap-2">
-            <span class="material-symbols-rounded text-[19px]">forum</span>
-            <span data-en="Leave Feedback" data-bn="মতামত দিন">Leave Feedback</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- Right Stacked Cards -->
-      <div class="lg:col-span-5 flex flex-col gap-5">
-
-        <div class="bento-card p-6 flex flex-col justify-between flex-1">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-mono font-semibold bg-amber-500/15 text-amber-200 border border-amber-400/30">
-                ● Android Beta (Early Access)
-              </span>
-              <span id="hero-tag" class="text-xs font-mono text-zinc-300">v1.0.0-beta</span>
-            </div>
-
-            <div class="flex items-center gap-3.5 mb-3">
-              <img src="aetherfox-icon.png" onerror="this.src='icon.png'" alt="Aetherfox Browser App Icon" class="w-14 h-14 rounded-2xl object-cover ring-1 ring-white/15 shrink-0" />
-              <div class="min-w-0">
-                <h2 class="font-display text-xl font-bold text-white truncate">Aetherfox Browser</h2>
-                <p class="text-xs font-mono text-zinc-300 truncate">GeckoView Engine + Rust Core</p>
-              </div>
-            </div>
-
-            <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed mb-5"
-               data-en="Early beta build for Android. Features a compact floating pill bar, HTTPS upgrade rules, and tracking parameter stripping. Active development—expect frequent updates."
-               data-bn="অ্যান্ড্রয়েডের জন্য আর্লি বেটা সংস্করণ। এতে রয়েছে ফ্লোটিং পিল বার, HTTPS আপগ্রেড এবং ট্র্যাকিং প্যারামিটার রিমুভাল। নিয়মিত আপডেট চলছে।">
-              Early beta build for Android. Features a compact floating pill bar, HTTPS upgrade rules, and tracking parameter stripping. Active development—expect frequent updates.
-            </p>
-          </div>
-
-          <div class="flex items-center gap-2.5">
-            <a id="hero-apk-link" href="https://github.com/Adyan06BD/Aetherfox/releases/latest" target="_blank" rel="noopener" class="btn-primary flex-1 px-4 py-2.5 text-xs inline-flex items-center justify-center gap-1.5">
-              <span class="material-symbols-rounded text-[17px]">android</span>
-              <span data-en="Get Beta APK" data-bn="বেটা APK নিন">Get Beta APK</span>
-            </a>
-            <a href="#install" class="btn-secondary px-4 py-2.5 text-xs inline-flex items-center justify-center" data-en="Install Guide" data-bn="ইনস্টল গাইড">
-              Install Guide
-            </a>
-          </div>
-        </div>
-
-        <!-- Verifiable Specs Strip -->
-        <div class="bento-card px-5 py-4 grid grid-cols-3 divide-x divide-white/10 text-center">
-          <div class="px-2">
-            <div id="stat-size" class="font-display font-bold text-base sm:text-lg text-white">~58 MB</div>
-            <div class="text-[11px] font-mono text-zinc-300">APK Size</div>
-          </div>
-          <div class="px-2">
-            <div class="font-display font-bold text-base sm:text-lg" style="color: var(--primary);">Android 8+</div>
-            <div class="text-[11px] font-mono text-zinc-300">Min OS</div>
-          </div>
-          <div class="px-2">
-            <div class="font-display font-bold text-base sm:text-lg text-white">Beta</div>
-            <div class="text-[11px] font-mono text-zinc-300">Current Stage</div>
-          </div>
-        </div>
-
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">DHAKA, BANGLADESH • SOFTWARE LAB</div>
+      <h1>Fast, Privacy-First Software Built for Android, Linux &amp; Windows</h1>
+      <p>
+        Independent engineering lab crafting lightweight browsers, Rust-powered utilities, and cross-platform tools designed for speed, low memory usage, and clean Material You interfaces.
+      </p>
+      <div class="hero-actions">
+        <a href="#releases" class="btn btn-primary">Explore Releases</a>
+        <a href="https://github.com/Adyan06BD?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn">
+          All Repositories
+        </a>
       </div>
     </section>
 
-    <!-- 2. PROOF SECTION: REAL SCREENSHOTS & DEMO (With Click-to-Zoom Lightbox) -->
-    <section id="proof" class="space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-        <div>
-          <span class="text-xs font-mono uppercase tracking-wider" style="color: var(--primary);">Visual Proof</span>
-          <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-0.5" data-en="Real App Screenshots &amp; Demo" data-bn="অ্যাপের আসল স্ক্রিনশট ও ডেমো">Real App Screenshots &amp; Demo</h2>
+    <section id="releases">
+      <div class="controls">
+        <div class="chips" id="filterChips">
+          <button class="chip active" data-filter="all">All Projects</button>
+          <button class="chip" data-filter="android">Android &amp; TV</button>
+          <button class="chip" data-filter="desktop">Linux &amp; Windows</button>
+          <button class="chip" data-filter="rust">Rust Core</button>
         </div>
-        <p class="text-xs font-mono text-zinc-300" data-en="Click any image to enlarge" data-bn="বড় করে দেখতে ছবিতে ক্লিক করুন">Click any image to enlarge</p>
+        <input type="search" id="searchInput" class="search-box" placeholder="Search projects or platforms..." />
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <figure class="bento-card p-4 flex flex-col justify-between">
-          <div onclick="openLightbox('screen-pill-bar.png', '1. Floating Pill Bar Mode')" class="cursor-zoom-in aspect-[9/19] rounded-2xl bg-[#07090e] border border-dashed border-white/20 flex flex-col items-center justify-center text-center p-4 overflow-hidden">
-            <img src="screen-pill-bar.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" alt="Aetherfox Floating Pill Bar Mode Screenshot" class="w-full h-full object-cover rounded-xl" />
-            <div class="hidden flex-col items-center gap-2 text-zinc-300">
-              <span class="material-symbols-rounded text-3xl" style="color: var(--primary);">smartphone</span>
-              <span class="text-xs font-mono">Upload screen-pill-bar.png</span>
-            </div>
-          </div>
-          <figcaption class="mt-3 text-xs text-zinc-200 font-medium text-center">1. Floating Pill Bar Mode</figcaption>
-        </figure>
-
-        <figure class="bento-card p-4 flex flex-col justify-between">
-          <div onclick="openLightbox('screen-bottom-bar.png', '2. Bottom Bar Mode')" class="cursor-zoom-in aspect-[9/19] rounded-2xl bg-[#07090e] border border-dashed border-white/20 flex flex-col items-center justify-center text-center p-4 overflow-hidden">
-            <img src="screen-bottom-bar.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" alt="Aetherfox Bottom Address Bar Mode Screenshot" class="w-full h-full object-cover rounded-xl" />
-            <div class="hidden flex-col items-center gap-2 text-zinc-300">
-              <span class="material-symbols-rounded text-3xl" style="color: var(--primary);">smartphone</span>
-              <span class="text-xs font-mono">Upload screen-bottom-bar.png</span>
-            </div>
-          </div>
-          <figcaption class="mt-3 text-xs text-zinc-200 font-medium text-center">2. Bottom Bar Mode</figcaption>
-        </figure>
-
-        <figure class="bento-card p-4 flex flex-col justify-between">
-          <div onclick="openLightbox('screen-top-bar.png', '3. Classic Top Bar Mode')" class="cursor-zoom-in aspect-[9/19] rounded-2xl bg-[#07090e] border border-dashed border-white/20 flex flex-col items-center justify-center text-center p-4 overflow-hidden">
-            <img src="screen-top-bar.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" alt="Aetherfox Classic Top Bar Mode Screenshot" class="w-full h-full object-cover rounded-xl" />
-            <div class="hidden flex-col items-center gap-2 text-zinc-300">
-              <span class="material-symbols-rounded text-3xl" style="color: var(--primary);">smartphone</span>
-              <span class="text-xs font-mono">Upload screen-top-bar.png</span>
-            </div>
-          </div>
-          <figcaption class="mt-3 text-xs text-zinc-200 font-medium text-center">3. Classic Top Bar Mode</figcaption>
-        </figure>
-
-        <figure class="bento-card p-4 flex flex-col justify-between">
-          <div onclick="openLightbox('aetherfox-demo.gif', '4. 20s Live Browsing Demo')" class="cursor-zoom-in aspect-[9/19] rounded-2xl bg-[#07090e] border border-dashed border-white/20 flex flex-col items-center justify-center text-center p-4 overflow-hidden">
-            <img src="aetherfox-demo.gif" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" alt="20-second screen recording of Aetherfox browsing" class="w-full h-full object-cover rounded-xl" />
-            <div class="hidden flex-col items-center gap-2 text-zinc-300">
-              <span class="material-symbols-rounded text-3xl" style="color: var(--primary);">movie</span>
-              <span class="text-xs font-mono">Upload aetherfox-demo.gif (20s)</span>
-            </div>
-          </div>
-          <figcaption class="mt-3 text-xs text-zinc-200 font-medium text-center">4. 20s Live Browsing Demo</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- 3. SOFTWARE RELEASES, CHECKSUM, INSTALL STEPS & CHANGELOG -->
-    <section id="releases" class="space-y-6">
-      <div>
-        <span class="text-xs font-mono uppercase tracking-wider" style="color: var(--primary);">Software Lab</span>
-        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-0.5" data-en="Current Projects" data-bn="বর্তমান প্রজেক্টসমূহ">Current Projects</h2>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-
-        <!-- RELEASE CARD 1: AETHERFOX BROWSER -->
-        <article class="bento-card p-6 sm:p-7 flex flex-col justify-between">
+      <div class="grid" id="projectGrid">
+        <!-- Aetherfox Browser -->
+        <article class="card" data-tags="android desktop rust">
           <div>
-            <div class="flex items-center gap-3.5 mb-5">
-              <img src="aetherfox-icon.png" onerror="this.src='icon.png'" alt="Aetherfox Browser Logo" class="w-14 h-14 rounded-2xl object-cover ring-1 ring-white/15 shrink-0" />
-              <div class="min-w-0">
-                <h3 class="font-display text-xl font-bold text-white truncate">Aetherfox Browser</h3>
-                <div class="flex items-center gap-2 mt-1 text-xs font-mono">
-                  <span id="card-tag" class="text-zinc-300">v1.0.0-beta</span>
-                  <span class="text-zinc-500">•</span>
-                  <span class="text-amber-300 font-semibold">Android Beta</span>
-                </div>
-              </div>
+            <div class="card-top">
+              <span class="badge">Released • v1.0.0</span>
+              <span class="tag">Freeware • MPL-2.0 Engine</span>
             </div>
-
-            <p class="text-sm text-zinc-200 leading-relaxed mb-4"
-               data-en="Android browser built on Mozilla GeckoView with three switchable toolbar layouts (Floating Pill, Bottom, Top) and a Rust URL sanitizer. Desktop builds are planned after Android stability reaches 1.0."
-               data-bn="Mozilla GeckoView-এর ওপর নির্মিত অ্যান্ড্রয়েড ব্রাউজার, যাতে তিনটি টুলবার লেআউট (ফ্লোটিং পিল, নিচে ও উপরে) এবং Rust URL স্যানিটাইজার রয়েছে।">
-              Android browser built on Mozilla GeckoView with three switchable toolbar layouts (Floating Pill, Bottom, Top) and a Rust URL sanitizer. Desktop builds are planned after Android stability reaches 1.0.
+            <h2>Aetherfox Browser</h2>
+            <p>
+              Privacy-focused browser powered by Mozilla GeckoView and a native Rust security core. Adapts automatically across Android phones (512 MB RAM to flagships), Samsung DeX, ChromeOS, FydeOS, PrimeOS, and Android TV.
             </p>
-
-            <div class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-400/25 text-xs text-amber-100 mb-5">
-              <strong>Beta Notice:</strong> Desktop builds, sync, and full extension management are still in progress. Report any crashes below or on GitHub Issues.
+            <div class="tags">
+              <span class="tag">Kotlin + Compose</span>
+              <span class="tag">Rust Core</span>
+              <span class="tag">GeckoView</span>
+              <span class="tag">Multi-ABI APKs</span>
             </div>
           </div>
-
-          <div class="flex flex-wrap items-center gap-2.5 pt-4 border-t border-white/10">
-            <a id="card-apk-link" href="https://github.com/Adyan06BD/Aetherfox/releases/latest" target="_blank" rel="noopener" class="btn-primary flex-1 px-4 py-2.5 text-xs inline-flex items-center justify-center gap-1.5">
-              <span class="material-symbols-rounded text-[17px]">download</span>
-              <span data-en="Download APK (Android 8.0+)" data-bn="APK ডাউনলোড (Android 8.0+)">Download APK (Android 8.0+)</span>
+          <div class="card-actions">
+            <a href="https://github.com/Adyan06BD/Aetherfox/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Download on GitHub Releases ↗
             </a>
-            <a href="https://github.com/Adyan06BD/Aetherfox/issues" target="_blank" rel="noopener" class="btn-secondary px-4 py-2.5 text-xs inline-flex items-center justify-center" data-en="Report Bug" data-bn="বাগ রিপোর্ট">
-              Report Bug
-            </a>
+            <button class="btn" onclick="openSpecs('aetherfox')">APK Guide &amp; Specs</button>
           </div>
         </article>
 
-        <!-- RELEASE CARD 2: LIPIX INPUT ENGINE -->
-        <article class="bento-card p-6 sm:p-7 flex flex-col justify-between">
+        <!-- Lipix Input Engine -->
+        <article class="card" data-tags="desktop rust">
           <div>
-            <div class="flex items-center gap-3.5 mb-5">
-              <img src="lipix-icon.png" onerror="this.src='icon.png'" alt="Lipix Input Engine Logo" class="w-14 h-14 rounded-2xl object-contain bg-black/30 p-1.5 ring-1 ring-white/10 shrink-0" />
-              <div class="min-w-0">
-                <h3 class="font-display text-xl font-bold text-white truncate">Lipix Input Engine</h3>
-                <div class="flex items-center gap-2 mt-1 text-xs font-mono">
-                  <span class="text-zinc-300">GPL-3.0</span>
-                  <span class="text-zinc-500">•</span>
-                  <span class="text-sky-300 font-semibold">In Development</span>
-                </div>
-              </div>
+            <div class="card-top">
+              <span class="badge dev">In Development</span>
+              <span class="tag">Open Source • GPL-3.0</span>
             </div>
-
-            <p class="text-sm text-zinc-200 leading-relaxed mb-5"
-               data-en="Offline phonetic Bengali (Bangla) input method written in Rust for Linux (Wayland &amp; X11) and Windows, designed to run locally without cloud dependencies."
-               data-bn="লিনাক্স (Wayland ও X11) এবং উইন্ডোজের জন্য Rust-এ তৈরি অফলাইন বাংলা ফোনেটিক কিবোর্ড, যা সম্পূর্ণ লোকালি চলে।">
-              Offline phonetic Bengali (Bangla) input method written in Rust for Linux (Wayland &amp; X11) and Windows, designed to run locally without cloud dependencies.
+            <h2>Lipix Input Engine</h2>
+            <p>
+              Lightweight, cross-platform phonetic Bengali input method written in Rust for Linux (Wayland &amp; X11) and Windows 10/11. Built for instant candidate lookup and clean Material UI styling.
             </p>
-
-            <div class="flex flex-wrap gap-2 mb-6 font-mono text-[11px]">
-              <span class="px-3 py-1 rounded-full bg-white/[0.05] text-zinc-200 border border-white/10">Rust</span>
-              <span class="px-3 py-1 rounded-full bg-white/[0.05] text-zinc-200 border border-white/10">Wayland / X11</span>
-              <span class="px-3 py-1 rounded-full bg-white/[0.05] text-zinc-200 border border-white/10">Windows</span>
+            <div class="tags">
+              <span class="tag">Rust</span>
+              <span class="tag">Wayland / X11</span>
+              <span class="tag">Windows 10/11</span>
+              <span class="tag">Avro Phonetic</span>
             </div>
           </div>
-
-          <div class="flex flex-wrap items-center gap-2.5 pt-4 border-t border-white/10">
-            <a href="https://github.com/Adyan06BD/Lipix" target="_blank" rel="noopener" class="btn-primary flex-1 px-4 py-2.5 text-xs inline-flex items-center justify-center gap-1.5">
-              <span class="material-symbols-rounded text-[17px]">code</span>
-              <span data-en="View Lipix Repo" data-bn="Lipix রিপো দেখুন">View Lipix Repo</span>
+          <div class="card-actions">
+            <a href="https://github.com/Adyan06BD/Lipix" target="_blank" rel="noopener noreferrer" class="btn">
+              View Repository ↗
             </a>
+            <button class="btn" onclick="openSpecs('lipix')">Inspect Specs</button>
           </div>
         </article>
-
-      </div>
-
-      <!-- INSTALL STEPS, SHA-256 CHECKSUM & CHANGELOG -->
-      <div id="install" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div class="lg:col-span-7 bento-card p-6 space-y-4">
-          <h3 class="font-display text-lg font-bold text-white" data-en="How to Install &amp; Verify APK" data-bn="APK ইনস্টল ও যাচাই করার নিয়ম">How to Install &amp; Verify APK</h3>
-          <ol class="list-decimal list-inside space-y-2 text-xs sm:text-sm text-zinc-200 leading-relaxed">
-            <li>Download the latest <code>.apk</code> file (~58 MB, requires <strong>Android 8.0 Oreo or higher</strong>) from GitHub Releases.</li>
-            <li>Open the downloaded file in your Android file manager or browser downloads tab.</li>
-            <li>When prompted, tap <strong>Settings</strong> and enable <strong>"Allow from this source"</strong> (Install unknown apps).</li>
-            <li>Tap <strong>Install</strong> and verify the SHA-256 checksum below if desired:</li>
-          </ol>
-
-          <div class="p-3.5 rounded-2xl bg-[#06080c] border border-white/10 font-mono text-xs">
-            <div class="flex items-center justify-between text-zinc-300 mb-1.5">
-              <span>APK SHA-256 Checksum</span>
-              <button onclick="copySha()" class="text-sky-400 hover:underline text-[11px] font-semibold">Copy Hash</button>
-            </div>
-            <code id="sha256Text" class="text-[11px] text-emerald-300 break-all block">
-              TODO: Run `sha256sum app-release.apk` and paste your 64-character hash here
-            </code>
-          </div>
-        </div>
-
-        <div class="lg:col-span-5 bento-card p-6 space-y-4">
-          <h3 class="font-display text-lg font-bold text-white" data-en="Beta Changelog" data-bn="বেটা চেঞ্জলগ">Beta Changelog</h3>
-          <div class="space-y-3 text-xs">
-            <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10">
-              <div class="font-mono text-amber-300 font-semibold mb-1.5">v1.0.0-beta — Initial Public Test</div>
-              <ul class="list-disc list-inside text-zinc-200 space-y-1">
-                <li>Added GeckoView rendering engine</li>
-                <li>Added 3 toolbar layouts (Pill, Bottom, Top)</li>
-                <li>Added Rust URL HTTPS &amp; parameter cleaner</li>
-                <li>Known issue: investigating tab-switch crash on low-RAM devices</li>
-              </ul>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
-    <!-- 4. PRIVACY POLICY -->
-    <section id="privacy" class="bento-card p-6 sm:p-8 space-y-4">
-      <div>
-        <span class="text-xs font-mono uppercase tracking-wider" style="color: var(--primary);">Transparency</span>
-        <h2 class="font-display text-2xl font-bold text-white mt-0.5" data-en="Privacy Policy" data-bn="প্রাইভেসি নীতিমালা">Privacy Policy</h2>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm text-zinc-200 leading-relaxed">
-        <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
-          <h3 class="font-bold text-white mb-1.5" data-en="What Data We Collect" data-bn="আমরা কী তথ্য সংগ্রহ করি">What Data We Collect</h3>
-          <p><strong>None.</strong> ForgeBD does not operate analytics servers, crash-reporting trackers, or user accounts. Your browsing history, bookmarks, and tabs stay strictly on your Android device.</p>
-        </div>
-        <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
-          <h3 class="font-bold text-white mb-1.5" data-en="Network Requests" data-bn="নেটওয়ার্ক সংযোগ">Network Requests</h3>
-          <p>Aetherfox only connects to the websites you visit, plus optional safe-browsing/extension endpoints provided by Mozilla GeckoView. This page queries <code>api.github.com</code> for the latest release info.</p>
-        </div>
-        <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
-          <h3 class="font-bold text-white mb-1.5" data-en="Permissions Used" data-bn="ব্যবহৃত পারমিশনসমূহ">Permissions Used</h3>
-          <p>Aetherfox requests standard Internet access, Storage/Media access only when you download or upload files, and Camera/Mic only when you explicitly grant permission to a site.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. CORE INSPECTOR (Explicitly Labeled Simplified Example) -->
-    <section id="inspector" class="bento-card p-6 sm:p-8">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4 mb-6">
-        <div>
-          <span class="text-xs font-mono uppercase tracking-wider" style="color: var(--primary);">Architecture</span>
-          <h2 class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">Rust Core Overview <span class="text-xs font-mono font-normal text-amber-300">(Simplified Example)</span></h2>
-        </div>
-
-        <div class="flex gap-5 text-xs font-mono">
-          <button onclick="switchCore('aether', this)" class="core-tab active pb-2 font-semibold">aether_core</button>
-          <button onclick="switchCore('lipix', this)" class="core-tab pb-2 font-semibold">lipix_ime</button>
-        </div>
-      </div>
-
-      <div id="core-aether" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-        <div class="lg:col-span-5 space-y-3">
-          <h3 class="font-display text-lg font-bold text-white">URL Sanitizer &amp; HTTPS Upgrade</h3>
-          <p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">
-            Before passing user-entered URLs to GeckoView, <code>aether_core</code> upgrades plain HTTP links to HTTPS and removes common tracking query keys like <code>utm_*</code> and <code>fbclid</code>.
-          </p>
-        </div>
-
-        <div class="lg:col-span-7 bg-[#06080c] border border-white/10 rounded-2xl p-4 sm:p-5 font-mono text-xs overflow-x-auto">
-          <div class="flex items-center justify-between text-zinc-300 text-[11px] mb-3 pb-2 border-b border-white/10">
-            <span>Simplified Example — URL Sanitization Flow</span>
-            <span class="text-amber-300">Illustrative Snippet</span>
-          </div>
-          <pre class="text-zinc-200 leading-relaxed"><code><span class="text-sky-400">pub fn</span> <span class="text-amber-300">sanitize_url</span>(raw_url: &amp;str) -&gt; String {
-    <span class="text-zinc-400">// Simplified example of our URL cleanup logic</span>
-    <span class="text-sky-400">let</span> secure = enforce_https(raw_url);
-    strip_tracking_params(&amp;secure)
-}</code></pre>
-        </div>
-      </div>
-
-      <div id="core-lipix" class="hidden grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-        <div class="lg:col-span-5 space-y-3">
-          <h3 class="font-display text-lg font-bold text-white">Offline Phonetic Mapping</h3>
-          <p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">
-            Lipix converts Romanized Bangla typing directly into Unicode Bengali words locally on your machine without sending keystrokes to any server.
-          </p>
-        </div>
-
-        <div class="lg:col-span-7 bg-[#06080c] border border-white/10 rounded-2xl p-4 sm:p-5 font-mono text-xs overflow-x-auto">
-          <div class="flex items-center justify-between text-zinc-300 text-[11px] mb-3 pb-2 border-b border-white/10">
-            <span>Simplified Example — Phonetic Lookup</span>
-            <span class="text-amber-300">Illustrative Snippet</span>
-          </div>
-          <pre class="text-zinc-200 leading-relaxed"><code><span class="text-sky-400">pub fn</span> <span class="text-amber-300">transliterate</span>(input: &amp;str) -&gt; Vec&lt;Candidate&gt; {
-    <span class="text-zinc-400">// Simplified example: maps "amar" -&gt; "আমার" offline</span>
-    dictionary::lookup_candidates(input)
-}</code></pre>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. HONEST FAQ + ABOUT -->
-    <section id="faq" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-      <!-- Interactive Accordion FAQ -->
-      <div class="lg:col-span-7 bento-card p-6 sm:p-8 space-y-4">
-        <div>
-          <span class="text-xs font-mono uppercase tracking-wider" style="color: var(--primary);">FAQ</span>
-          <h2 class="font-display text-2xl font-bold text-white mt-0.5" data-en="Honest Questions" data-bn="সচরাচর জিজ্ঞাসিত প্রশ্ন">Honest Questions</h2>
-        </div>
-
-        <div class="space-y-3 text-xs sm:text-sm">
-          <details open class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
-            <summary class="font-bold text-white cursor-pointer flex items-center justify-between gap-2">
-              <span>Why use Aetherfox instead of Firefox or Brave?</span>
-              <span class="material-symbols-rounded faq-chevron text-zinc-400">expand_more</span>
-            </summary>
-            <p class="text-zinc-200 leading-relaxed mt-2.5">
-              <strong>Honestly:</strong> If you want a battle-tested daily driver with desktop sync right now, you should use <strong>Firefox</strong> or <strong>Brave</strong>. Aetherfox is an early-stage independent project built for people who want a GeckoView browser with a compact Zen-style floating pill bar, a much lighter interface without sponsored news feeds or crypto wallets, and want to follow or test an indie project built in Bangladesh.
-            </p>
-          </details>
-
-          <details class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
-            <summary class="font-bold text-white cursor-pointer flex items-center justify-between gap-2">
-              <span>Is Aetherfox ready as my only browser?</span>
-              <span class="material-symbols-rounded faq-chevron text-zinc-400">expand_more</span>
-            </summary>
-            <p class="text-zinc-200 leading-relaxed mt-2.5">
-              Not yet. It is currently in <strong>Beta</strong>, and we are actively fixing a tab-switch crash and finishing extension and desktop support. Test it alongside your main browser and share feedback in the comments below.
-            </p>
-          </details>
-
-          <details class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
-            <summary class="font-bold text-white cursor-pointer flex items-center justify-between gap-2">
-              <span>When will Lipix and Aetherfox Desktop launch?</span>
-              <span class="material-symbols-rounded faq-chevron text-zinc-400">expand_more</span>
-            </summary>
-            <p class="text-zinc-200 leading-relaxed mt-2.5">
-              Both are under active development. Once Aetherfox Android passes beta stability, we will release Linux (Flatpak) and Windows builds alongside Lipix phonetic builds.
-            </p>
-          </details>
-        </div>
-      </div>
-
-      <!-- About & Community Links -->
-      <div id="about" class="lg:col-span-5 bento-card p-6 sm:p-8 flex flex-col justify-between space-y-6">
-        <div class="space-y-3">
-          <span class="text-xs font-mono uppercase tracking-wider" style="color: var(--primary);">About</span>
-          <h2 class="font-display text-2xl font-bold text-white" data-en="Who Builds ForgeBD?" data-bn="ForgeBD-এর পেছনে কে?">Who Builds ForgeBD?</h2>
-          <p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">
-            ForgeBD is an independent software project founded by <strong>Adyan Rahman (@Adyan06BD)</strong> in <strong>Dhaka, Bangladesh</strong>.
-          </p>
-          <p class="text-xs sm:text-sm text-zinc-200 leading-relaxed">
-            I started ForgeBD to build fast, distraction-free tools—starting with a clean GeckoView mobile browser and a modern Rust-based Bengali phonetic keyboard that works smoothly on Linux and Windows without bloat.
-          </p>
-        </div>
-
-        <div class="space-y-2.5 pt-4 border-t border-white/10">
-          <div class="text-xs font-mono text-zinc-300">Direct Channels:</div>
-          <div class="flex flex-wrap gap-2">
-            <a href="https://github.com/Adyan06BD/Aetherfox/issues" target="_blank" rel="noopener" class="btn-primary px-4 py-2 text-xs inline-flex items-center gap-1.5">
-              <span class="material-symbols-rounded text-[16px]">bug_report</span>
-              GitHub Issues
-            </a>
-            <a href="https://t.me/TODO_YOUR_TELEGRAM" target="_blank" rel="noopener" class="btn-secondary px-4 py-2 text-xs inline-flex items-center gap-1.5">
-              <span class="material-symbols-rounded text-[16px]">send</span>
-              Telegram
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. COMMUNITY COMMENTS SECTION (Powered by GitHub Discussions / Giscus) -->
-    <section id="comments" class="bento-card p-6 sm:p-8 space-y-5">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-white/10 pb-4">
-        <div>
-          <span class="text-xs font-mono uppercase tracking-wider" style="color: var(--primary);">Community</span>
-          <h2 class="font-display text-2xl font-bold text-white mt-0.5" data-en="Comments &amp; Beta Feedback" data-bn="মতামত ও বেটা ফিডব্যাক">Comments &amp; Beta Feedback</h2>
-        </div>
-        <p class="text-xs text-zinc-300" data-en="Sign in with GitHub to post a comment or bug report" data-bn="মতামত দিতে GitHub দিয়ে সাইন ইন করুন">Sign in with GitHub to post a comment or bug report</p>
-      </div>
-
-      <!-- Giscus Embed Container -->
-      <div class="giscus-wrapper min-h-[180px]">
-        <script src="https://giscus.app/client.js"
-          data-repo="ForgeBD/ForgeBD.github.io"
-          data-repo-id="TODO_PASTE_REPO_ID_FROM_GISCUS_APP"
-          data-category="General"
-          data-category-id="TODO_PASTE_CATEGORY_ID_FROM_GISCUS_APP"
-          data-mapping="pathname"
-          data-strict="0"
-          data-reactions-enabled="1"
-          data-emit-metadata="0"
-          data-input-position="top"
-          data-theme="noborder_dark"
-          data-lang="en"
-          data-loading="lazy"
-          crossorigin="anonymous"
-          async>
-        </script>
-        <noscript class="text-xs text-zinc-300">
-          Enable JavaScript to view comments, or leave feedback directly on
-          <a href="https://github.com/Adyan06BD/Aetherfox/issues" class="underline text-sky-400">GitHub Issues</a>.
-        </noscript>
-      </div>
-    </section>
-
+    <footer>
+      <span>© 2026 ForgeBD • Adyan06BD — Dhaka, Bangladesh</span>
+      <span>Hosted on GitHub Pages &amp; Cloudflare Workers</span>
+    </footer>
   </main>
 
-  <!-- FOOTER -->
-  <footer class="border-t border-white/10 py-8 px-4 sm:px-6 text-xs text-zinc-300">
-    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-2.5">
-        <img src="icon.png" alt="ForgeBD" class="w-6 h-6 rounded-lg object-cover" />
-        <span>© 2026 <strong class="text-white">ForgeBD</strong> • Dhaka, Bangladesh • Official URL: <a href="https://forgebd.github.io" class="underline hover:text-white">forgebd.github.io</a></span>
+  <!-- Specs & Multi-Release Modal -->
+  <div class="modal-backdrop" id="specsModal" onclick="if(event.target===this) closeSpecs()">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">Project Specs</h3>
+        <button class="btn" onclick="closeSpecs()">Close</button>
       </div>
-      <div class="flex items-center gap-5 font-mono">
-        <a href="#privacy" class="hover:text-white transition">Privacy</a>
-        <a href="#comments" class="hover:text-white transition">Comments</a>
-        <a href="https://github.com/ForgeBD/ForgeBD.github.io" target="_blank" rel="noopener" class="hover:text-white transition">Site Repo</a>
-      </div>
+      <div id="modalBody"></div>
     </div>
-  </footer>
-
-  <!-- SCREENSHOT LIGHTBOX MODAL -->
-  <div id="lightbox" onclick="closeLightbox()" class="hidden fixed inset-0 z-50 bg-black/90 p-4 flex flex-col items-center justify-center cursor-zoom-out">
-    <img id="lightboxImg" src="" alt="Enlarged App Screenshot" class="max-h-[82vh] max-w-[92vw] rounded-2xl border border-white/20 shadow-2xl object-contain" />
-    <p id="lightboxCaption" class="mt-3 text-xs font-mono text-zinc-200"></p>
-  </div>
-
-  <!-- COPY TOAST NOTIFICATION -->
-  <div id="toast" role="status" class="fixed bottom-6 left-1/2 z-50 px-4 py-2.5 rounded-full bg-zinc-900 border border-white/20 text-xs font-mono text-white shadow-xl">
-    Copied to clipboard!
   </div>
 
   <script>
-    // 1. Theme Switcher
-    function setTheme(theme) {
-      document.documentElement.setAttribute('data-theme', theme);
-      localStorage.setItem('forgebd-theme', theme);
-    }
-    const savedTheme = localStorage.getItem('forgebd-theme');
-    if (savedTheme) setTheme(savedTheme);
-
-    // 2. Bilingual EN / বাংলা Toggle
-    let currentLang = 'en';
-    function toggleLang() {
-      currentLang = currentLang === 'en' ? 'bn' : 'en';
-      document.documentElement.lang = currentLang;
-      document.getElementById('langToggle').textContent = currentLang === 'en' ? 'বাংলা' : 'English';
-      document.querySelectorAll('[data-en][data-bn]').forEach(el => {
-        el.textContent = el.getAttribute(`data-${currentLang}`);
-      });
-    }
-
-    // 3. Core Inspector Tabs
-    function switchCore(core, btn) {
-      document.querySelectorAll('.core-tab').forEach(t => t.classList.remove('active'));
-      btn.classList.add('active');
-      const aetherEl = document.getElementById('core-aether');
-      const lipixEl = document.getElementById('core-lipix');
-      if (core === 'aether') {
-        aetherEl.classList.remove('hidden');
-        aetherEl.classList.add('grid');
-        lipixEl.classList.add('hidden');
-        lipixEl.classList.remove('grid');
-      } else {
-        lipixEl.classList.remove('hidden');
-        lipixEl.classList.add('grid');
-        aetherEl.classList.add('hidden');
-        aetherEl.classList.remove('grid');
+    const specsData = {
+      aetherfox: {
+        title: "Aetherfox Browser — Multi-Device APK Guide",
+        html: `
+          <p style="color:var(--muted);font-size:0.9rem;">
+            Clicking download opens the GitHub Releases page where you can pick the exact APK built for your device hardware:
+          </p>
+          <table class="spec-table">
+            <thead><tr><th>APK File</th><th>Best For</th></tr></thead>
+            <tbody>
+              <tr><td><code>arm64-v8a</code></td><td>Modern Android phones, tablets &amp; Samsung DeX (Recommended)</td></tr>
+              <tr><td><code>armeabi-v7a</code></td><td>Older 32-bit budget phones &amp; legacy Android TV boxes</td></tr>
+              <tr><td><code>x86_64</code></td><td>Chromebooks (ChromeOS), FydeOS, PrimeOS &amp; Phoenix OS</td></tr>
+              <tr><td><code>universal</code></td><td>All-in-one build supporting every CPU architecture</td></tr>
+            </tbody>
+          </table>
+          <a href="https://github.com/Adyan06BD/Aetherfox/releases/latest" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;justify-content:center;">
+            Go to GitHub Releases to Choose Version ↗
+          </a>
+        `
+      },
+      lipix: {
+        title: "Lipix Input Engine — Technical Specs",
+        html: `
+          <table class="spec-table">
+            <tbody>
+              <tr><th>Language</th><td>Rust (Native binary, zero runtime bloat)</td></tr>
+              <tr><th>Platforms</th><td>Linux (Wayland &amp; X11) and Windows 10/11</td></tr>
+              <tr><th>License</th><td>GNU GPL-3.0 (Open Source)</td></tr>
+            </tbody>
+          </table>
+          <a href="https://github.com/Adyan06BD/Lipix" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;justify-content:center;">
+            Open Lipix on GitHub ↗
+          </a>
+        `
       }
+    };
+
+    function openSpecs(key) {
+      document.getElementById('modalTitle').textContent = specsData[key].title;
+      document.getElementById('modalBody').innerHTML = specsData[key].html;
+      document.getElementById('specsModal').classList.add('open');
+    }
+    function closeSpecs() {
+      document.getElementById('specsModal').classList.remove('open');
     }
 
-    // 4. Screenshot Lightbox
-    function openLightbox(src, caption) {
-      const box = document.getElementById('lightbox');
-      const img = document.getElementById('lightboxImg');
-      img.src = src;
-      document.getElementById('lightboxCaption').textContent = caption;
-      box.classList.remove('hidden');
-    }
-    function closeLightbox() {
-      document.getElementById('lightbox').classList.add('hidden');
-    }
+    const chips = document.querySelectorAll('.chip');
+    const searchInput = document.getElementById('searchInput');
+    const cards = document.querySelectorAll('.card');
+    let activeFilter = 'all';
 
-    // 5. Copy SHA-256 + Toast Feedback
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2200);
-    }
-
-    function copySha() {
-      const text = document.getElementById('sha256Text').textContent.trim();
-      navigator.clipboard.writeText(text).then(() => {
-        showToast('SHA-256 copied to clipboard');
+    function filterCards() {
+      const query = searchInput.value.trim().toLowerCase();
+      cards.forEach(card => {
+        const matchesTag = activeFilter === 'all' || card.dataset.tags.includes(activeFilter);
+        const matchesText = card.textContent.toLowerCase().includes(query);
+        card.style.display = (matchesTag && matchesText) ? 'flex' : 'none';
       });
     }
 
-    // 6. Auto-Sync Latest GitHub Release Tag & Real APK Size
-    fetch('https://api.github.com/repos/Adyan06BD/Aetherfox/releases/latest')
-      .then(res => res.json())
-      .then(data => {
-        if (data.tag_name) {
-          document.getElementById('hero-tag').textContent = data.tag_name;
-          document.getElementById('card-tag').textContent = data.tag_name;
-        }
-        if (data.assets && data.assets.length > 0) {
-          const apk = data.assets.find(a => a.name.endsWith('.apk')) || data.assets[0];
-          document.getElementById('hero-apk-link').href = apk.browser_download_url;
-          document.getElementById('card-apk-link').href = apk.browser_download_url;
-          if (typeof apk.size === 'number' && apk.size > 0) {
-            const mb = (apk.size / (1024 * 1024)).toFixed(1);
-            document.getElementById('stat-size').textContent = `${mb} MB`;
-          }
-        }
-      })
-      .catch(() => {});
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chips.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        activeFilter = chip.dataset.filter;
+        filterCards();
+      });
+    });
+    searchInput.addEventListener('input', filterCards);
   </script>
 </body>
 </html>
